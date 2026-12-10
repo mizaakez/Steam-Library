@@ -41,16 +41,6 @@ Optional integrations are available through the application settings:
 
 Some Steam profile information requires a public Steam profile.
 
-## Repository Structure
-
-```text
-Steam-Library/
-├── index.html
-├── .gitignore
-├── LICENSE
-└── README.md
-```
-
 ## Distribution
 
 Android application builds are published through GitHub Releases.
