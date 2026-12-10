@@ -2,6 +2,7 @@
 # Steam Library
 
 A Steam-inspired game library interface for Android, featuring library management, Steam profile integration, customizable game artwork, and in-app Steam browsing.
+THIS APP HELPED BY CLAUDE
 
 ## Overview
 
