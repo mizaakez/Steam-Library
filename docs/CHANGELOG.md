@@ -1,25 +1,40 @@
-# Steam Library Changelog
+# Changelog
 
-Notable project changes are recorded here. Unreleased work is listed separately from published versions.
+This file records notable application, interface, repository, and documentation changes. Entries describe development history; they do not imply that every historical experiment is part of the current build.
 
 ## Unreleased
 
-### Application
-- Replaced the previous application page with the latest supplied Steam Library source.
-- Updated the document title and page description for Steam Library.
+### Restored project structure
+- Restored the original self-contained application entry point from the December 11 baseline.
+- Restored the earlier split stylesheet and application script under `assets/` so the source files remain available for reference.
+- Retained the Android APK workflow, issue templates, contribution guide, security policy, and project documentation.
+- Updated the project overview and repository guide to explain which files are active and which are retained for history.
 
-### Documentation
-- Rewrote the README to reflect the current application.
-- Standardized the contribution guide filename.
-- Added a development roadmap, release guide, and security policy.
-- Added correctly located GitHub issue templates.
+### Build and documentation
+- Documented the private Android debug-build process and artifact expiration.
+- Clarified the project's scope as an independent Steam-inspired Android game library and launcher.
+- Added architecture notes, release guidance, and a development roadmap.
 
-### Repository
-- Removed outdated split CSS and JavaScript files that are not referenced by the current self-contained application source.
-- Expanded ignore rules for local Android build output and signing credentials.
+## Development history — December 11, 2026
 
-## Released versions
+The following interface and application work was recorded in the repository history before the source was restored to the earlier baseline:
 
-### v0.1.0 — Early Access
-- Published 2026-12-10.
-- The existing release currently contains the previous APK build; the newly supplied APK still needs to replace that release asset.
+- Refined library navigation, sidebar controls, and active states.
+- Updated the desktop-style top menu, header, and bottom controls.
+- Reworked the Windows-inspired loading and startup presentation.
+- Added animated featured artwork and hover-trailer behavior.
+- Improved Store connection fallback behavior.
+- Refined the desktop Store layout and content shelves.
+- Adjusted the library shell layout and the placement of the **Add a Game** control.
+
+These commits remain available in Git history for review and selective recovery. They are not silently merged into the restored baseline because the later combined build was reported to be broken.
+
+## Earlier project history — December 10, 2026
+
+- Added the initial Steam Library application source.
+- Introduced a split HTML, CSS, and JavaScript structure.
+- Added repository contribution guidance, issue templates, and a changelog.
+
+## Versioning
+
+No production release is declared by this changelog. A release should only be listed after its APK has been built from the matching source, installed, and tested.
