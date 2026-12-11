@@ -1,57 +1,90 @@
-
 # Steam Library
 
-A Steam-inspired game library interface for Android, featuring library management, Steam profile integration, customizable game artwork, and in-app Steam browsing.
-THIS APP HELPED BY CLAUDE
+A Steam-inspired Android game library with a desktop-style interface, Steam profile integration, customizable artwork, and collection management.
+
+> **Project status:** Private development. The repository is not published as a website.
 
 ## Overview
 
-Steam Library provides a centralized interface for managing and browsing a personal game collection. It combines a desktop-inspired library layout with mobile-oriented navigation and controls.
+Steam Library brings a personal game collection into one interface. It combines library organization, game details, Steam-connected features, and a range of display and personalization options.
 
-The repository contains the HTML source. Android builds are distributed separately through GitHub Releases.
+The main application source is [index.html](index.html). Android installation packages are maintained separately from the web source.
 
 ## Features
 
-- **Game Library** — Add, edit, organize, and manage games.
-- **Steam Integration** — Link a Steam profile and synchronize available public profile information.
-- **Game Artwork** — Customize covers, icons, banners, and logos.
-- **Steam App ID Finder** — Search for Steam applications and associate their App IDs.
-- **In-App Browsing** — Access Steam Store pages, DLC, and Community Hubs.
-- **Collections** — Organize games into custom categories.
-- **Favorites & Hidden Games** — Manage library visibility and favorites.
-- **Activity Tracking** — View launch history, playtime, and session summaries.
-- **Big Picture Mode** — Use an expanded interface with larger game tiles.
-- **Library Backup** — Backup and restore library data.
-- **Interface Settings** — Customize tile sizes, sorting, sounds, and display preferences.
+### Library management
+- Add, edit, and remove games.
+- Organize games into collections.
+- Mark games as favorites or hide them from the main library.
+- Search, filter, sort, and browse recent activity.
 
-## Installation
+### Steam integration
+- Link a Steam profile and sync available public profile information.
+- Look up Steam App IDs.
+- Open Steam Store pages, DLC information, and Community Hubs.
+- Browse and manage a wishlist.
 
-1. Open the [Releases](../../releases) page.
-2. Download the latest APK.
-3. Install the APK on your Android device.
-4. Launch Steam Library.
+### Personalization
+- Set custom game covers, icons, banners, and logos.
+- Adjust library display options and tile sizes.
+- Use Big Picture mode for a larger, simplified library view.
+
+### Activity and data
+- Review game activity and available playtime information.
+- Back up and restore library data.
+- Configure Steam and artwork integration settings.
+
+Some Steam information depends on profile privacy, network access, and valid API credentials.
+
+## Android installation
+
+The Android APK is distributed separately from the source code. When a project release is available:
+
+1. Open the repository's [Releases](../../releases) page.
+2. Download the APK attached to the release.
+3. Install it on a compatible Android device.
+
+For now, this repository remains private and no public website is enabled.
+
+## Source layout
+
+~~~text
+Steam-Library/
+├── .github/
+│   └── ISSUE_TEMPLATE/
+├── assets/
+│   ├── css/
+│   └── js/
+├── docs/
+│   ├── CHANGELOG.md
+│   └── ROADMAP.md
+├── index.html
+├── README.md
+├── CONTRIBUTING.md
+├── LICENSE
+└── .gitignore
+~~~
+
+The current uploaded application is self-contained in index.html; the assets/ directory is retained for future modular source organization.
 
 ## Configuration
 
-Optional integrations are available through the application settings:
-
-- Steam Profile URL
+Optional integrations can be configured inside the application, including:
+- Steam profile link
 - Steam Web API key
-- Artwork library API key
-- Store region selection
+- SteamGridDB artwork API key
+- Store region
 
-Some Steam profile information requires a public Steam profile.
+Keep API keys private. Do not commit credentials, personal tokens, or private configuration files.
 
-## Distribution
+## Development
 
-Android application builds are published through GitHub Releases.
-
-[View Releases](../../releases)
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and [docs/ROADMAP.md](docs/ROADMAP.md) for planned project work.
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE) for details.
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
-Steam is a trademark of Valve Corporation. This project is independent and is not affiliated with, endorsed by, or sponsored by Valve Corporation.
+Steam is a trademark of Valve Corporation. Steam Library is an independent project and is not affiliated with, endorsed by, or sponsored by Valve Corporation.
