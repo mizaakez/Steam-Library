@@ -683,8 +683,8 @@ h4.hh.sh2{display:flex!important;justify-content:flex-start!important;align-item
 /* ===== v30: desktop Steam library motion, startup artwork and footer ===== */
 /* Animated library wallpaper: slow parallax on the user's chosen artwork. */
 #mid{position:relative;isolation:isolate;background-color:#101923!important;background-image:none!important;overflow:hidden!important}
-#mid:before{content:"";position:absolute;z-index:-1;inset:-3%;pointer-events:none;background-image:var(--steam-wallpaper,none);background-position:center;background-size:cover;background-repeat:no-repeat;opacity:.88;transform:scale(1.04);animation:steamLibraryWallpaper 38s ease-in-out infinite alternate}
-#mid:after{content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b1119a8 0%,#0b11194d 45%,#0b11191c 100%)}
+#mid:before{content:"";position:absolute;z-index:0;inset:-3%;pointer-events:none;background-image:var(--steam-wallpaper,none);background-position:center;background-size:cover;background-repeat:no-repeat;opacity:.88;transform:scale(1.04);animation:steamLibraryWallpaper 38s ease-in-out infinite alternate}
+#mid:after{content:"";position:absolute;z-index:0;inset:0;pointer-events:none;background:linear-gradient(90deg,#0b1119a8 0%,#0b11194d 45%,#0b11191c 100%)}
 @keyframes steamLibraryWallpaper{0%{transform:scale(1.04) translate3d(0,0,0);filter:saturate(.88) brightness(.82)}100%{transform:scale(1.13) translate3d(-1.2%,.7%,0);filter:saturate(1.08) brightness(.98)}}
 #mid #side,#mid #main{position:relative;z-index:1}
 #mid #main{background:linear-gradient(180deg,#10192335,#10192310)!important}
