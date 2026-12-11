@@ -1236,6 +1236,149 @@ body.ist .st-retry:hover{background:#39769e!important}
 @media(max-width:520px){#splash .sc{width:min(360px,88vw)!important;min-height:176px!important;padding:24px 16px!important}#splash:before{padding-left:14px!important}#splash .spl{top:calc(100% + 22px)!important}}
 @media(prefers-reduced-motion:reduce){#splash .lw,#splash .ring,#splash .sbar i{animation:none!important}}
 
+
+/* ===== v42: correct Steam desktop shell structure and startup isolation ===== */
+/* The Library sidebar and main panel are siblings inside the same content grid. */
+#app{
+ height:100%!important;
+ min-height:0!important;
+ overflow:hidden!important;
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr)!important;
+ grid-template-rows:25px 46px minmax(0,1fr)!important;
+}
+#menubar{grid-column:1!important;grid-row:1!important;min-width:0!important}
+#top{grid-column:1!important;grid-row:2!important;min-width:0!important}
+#mid{
+ grid-column:1!important;
+ grid-row:3!important;
+ display:grid!important;
+ grid-template-columns:var(--steam-sidebar-width) minmax(0,1fr)!important;
+ grid-template-rows:minmax(0,1fr)!important;
+ min-width:0!important;
+ min-height:0!important;
+ overflow:hidden!important;
+}
+#side{
+ grid-column:1!important;
+ grid-row:1!important;
+ min-width:0!important;
+ min-height:0!important;
+}
+#main{
+ grid-column:2!important;
+ grid-row:1!important;
+ min-width:0!important;
+ min-height:0!important;
+ overflow-x:hidden!important;
+ overflow-y:auto!important;
+}
+#side .sidebar-bottom{
+ position:absolute!important;
+ left:0!important;
+ right:0!important;
+ bottom:env(safe-area-inset-bottom,0px)!important;
+ height:var(--steam-status-height)!important;
+ min-height:var(--steam-status-height)!important;
+ display:flex!important;
+ align-items:center!important;
+ padding:0 8px!important;
+ background:#1b2838!important;
+ border-top:1px solid #0c141d!important;
+ z-index:5!important;
+}
+#side .sidebar-bottom #add{
+ display:flex!important;
+ align-items:center!important;
+ justify-content:flex-start!important;
+ gap:8px!important;
+ width:100%!important;
+ min-width:0!important;
+ height:100%!important;
+ padding:0 5px!important;
+ margin:0!important;
+ border:0!important;
+ border-radius:0!important;
+ background:transparent!important;
+ color:#c6d4df!important;
+ font-family:inherit!important;
+ font-size:12px!important;
+ font-weight:400!important;
+ letter-spacing:0!important;
+ text-transform:none!important;
+ text-align:left!important;
+ white-space:nowrap!important;
+ cursor:pointer!important;
+}
+#side .sidebar-bottom #add>svg:first-child{
+ display:block!important;
+ width:16px!important;
+ height:16px!important;
+ margin:0!important;
+ flex:none!important;
+ opacity:.9!important;
+}
+#side .sidebar-bottom #add>span{display:inline!important;visibility:visible!important}
+#side .sidebar-bottom #add .add-caret{
+ display:block!important;
+ width:10px!important;
+ height:10px!important;
+ margin-left:-2px!important;
+ opacity:.65!important;
+}
+#side .sidebar-bottom #add:hover{background:#ffffff10!important;color:#fff!important}
+#side #cats{min-height:0!important;padding-bottom:8px!important}
+#main{padding-bottom:calc(var(--steam-status-height) + 24px)!important}
+#bot{
+ position:fixed!important;
+ left:var(--steam-sidebar-width)!important;
+ right:0!important;
+ bottom:env(safe-area-inset-bottom,0px)!important;
+ z-index:35!important;
+}
+#splash{
+ position:fixed!important;
+ inset:0!important;
+ z-index:99999!important;
+ background:radial-gradient(ellipse 72% 62% at 50% 42%,#22364a 0%,#171a21 68%,#0d1117 100%)!important;
+ isolation:isolate!important;
+}
+#splash:before,#splash:after{display:none!important;content:none!important}
+#splash .sc{
+ position:relative!important;
+ inset:auto!important;
+ width:auto!important;
+ max-width:90vw!important;
+ min-height:0!important;
+ padding:0!important;
+ gap:0!important;
+ transform:none!important;
+ background:transparent!important;
+ border:0!important;
+ box-shadow:none!important;
+}
+#splash .lw{width:76px!important;height:76px!important;margin:0 0 22px!important}
+#splash .lt{margin:0!important;color:#e5e9ed!important;font-size:14px!important;font-weight:500!important;letter-spacing:0!important}
+#splash .sbar{width:170px!important;height:2px!important;margin:17px 0 0!important;background:#ffffff1b!important}
+#splash .sbar i{width:35%!important;background:#66c0f4!important}
+#splash .lu,#splash .spl{display:none!important}
+#splash.out{opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+body:not(.go) #app,
+body:not(.go) #bot,
+body:not(.go) #frp,
+body:not(.go) #dlg,
+body:not(.go) #toast{
+ visibility:hidden!important;
+ pointer-events:none!important;
+}
+body.go #app,body.go #bot{visibility:visible!important}
+@media(max-width:700px){
+ #mid{grid-template-columns:168px minmax(0,1fr)!important}
+ #side .sidebar-bottom #add>span{display:inline!important}
+}
+@media(prefers-reduced-motion:reduce){
+ #splash .ring,#splash .sbar i{animation:none!important}
+}
 </style></head>
 <body>
 
@@ -1260,8 +1403,8 @@ body.ist .st-retry:hover{background:#39769e!important}
    <div class="ghd">GAMES AND SOFTWARE</div><div class="sr"><input id="q" type="text" placeholder="Search" autocomplete="off"><div id="flt" title="Filter games"><svg viewBox="0 0 18 18" width="16" height="16" aria-hidden="true"><path d="M2 4.5h14M2 9h14M2 13.5h14" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/><circle cx="6" cy="4.5" r="1.7" fill="#1b2838" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="9" r="1.7" fill="#1b2838" stroke="currentColor" stroke-width="1.2"/><circle cx="8" cy="13.5" r="1.7" fill="#1b2838" stroke="currentColor" stroke-width="1.2"/></svg></div></div>
    <div id="cats"></div>
     <div class="sidebar-bottom"><button class="btn" id="add" aria-label="Add a Game" title="Add a Game"><svg viewBox="0 0 20 20" aria-hidden="true"><rect x="1.4" y="1.4" width="17.2" height="17.2" rx="1" fill="none" stroke="currentColor" stroke-width="1.35"/><path d="M10 5.2v9.6M5.2 10h9.6" stroke="currentColor" stroke-width="1.5" stroke-linecap="square"/></svg><span>Add a Game</span><svg class="add-caret" viewBox="0 0 12 12" aria-hidden="true"><path d="m2.5 4.5 3.5 3 3.5-3" fill="none" stroke="currentColor" stroke-width="1.2"/></svg></button></div></div>
-  </div>
   <div id="main"></div>
+ </div>
  </div>
  <div id="bot"><div class="c" id="dl" title="Downloads"></div><div id="fcb" role="button" aria-label="Friends and Chat" style="cursor:pointer"><span class="fc-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.2" fill="currentColor"/><circle cx="17" cy="9" r="2.5" fill="currentColor"/><path d="M2.8 19.4c.2-3.8 2.6-6 6.2-6s6 2.2 6.2 6zM15 14c3.7-.4 6.1 1.6 6.2 5.1h-4.5c-.1-2.1-.7-3.8-1.7-5.1z" fill="currentColor"/></svg></span><span class="fc-label">Friends &amp; Chat</span><span class="fc-grip" aria-hidden="true"></span></div></div>
 </div>
@@ -2132,7 +2275,24 @@ $('#main').addEventListener('click',e=>{if(e.target.closest('[data-pe]'))account
   if(e.target.closest('[data-get]'))go('https://play.google.com/store/apps/details?id='+encodeURIComponent(g.pkg))}}
  {const cc=e.target.closest('[data-cc]');if(cc)nav('c:'+cc.dataset.cc)}
  if(e.target.closest('.srt'))pop(e.target.closest('.srt'),SOPT(),S.sort||'az',SSET)});
-load().then(()=>{if(S.user==='Br'+'ickly')S.user='Guest';S.wall='';splashFill();ANIM=1;render();settle();setTimeout(()=>{$('#splash').classList.add('out');document.body.classList.add('go');if(S.link&&(!S.sp||Date.now()-S.sp.t>216e5))syncProfile(!S.sp).then(()=>render()).catch(()=>{});setTimeout(()=>$('#splash').remove(),700)},2800);setTimeout(()=>{const l=$('.lt');if(l)l.textContent='Syncing your library…'},2200);setTimeout(()=>{const l=$('.lt');if(l)l.textContent='Loading user data…'},1400);setTimeout(()=>{getApps();loadInst()},900)});
+load().then(()=>{
+ if(S.user==='Br'+'ickly')S.user='Guest';
+ S.wall='';
+ splashFill();
+ ANIM=1;
+ render();
+ settle();
+ try{getApps();loadInst()}catch(e){}
+ const splash=$('#splash');
+ setTimeout(()=>{
+  if(splash)splash.classList.add('out');
+  setTimeout(()=>{
+   document.body.classList.add('go');
+   if(splash)splash.remove();
+   if(S.link&&(!S.sp||Date.now()-S.sp.t>216e5))syncProfile(!S.sp).then(()=>render()).catch(()=>{});
+  },320);
+ },520);
+});
 
 /* v10 extras */
 (function(){
