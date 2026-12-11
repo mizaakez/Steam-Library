@@ -612,6 +612,22 @@ h4.hh.sh2{display:flex!important;justify-content:flex-start!important;align-item
 .gtl i{width:20px;height:20px;display:flex;align-items:center;justify-content:center;border:1.6px solid #8fa1b3;border-radius:50%;color:#8fa1b3;font-style:normal;font-size:10px;transition:all .2s}.gtl i.on{border-color:#1a9fff;color:#1a9fff;box-shadow:0 0 8px #1a9fff66}.gtl i:active{transform:scale(.85)}
 #ktip{position:fixed;z-index:70;max-width:260px;background:#c9d4de;color:#1b2838;font-size:12px;line-height:1.5;padding:9px 12px;border-radius:2px;box-shadow:0 6px 20px #0008;animation:hcIn .2s both}#ktip b{display:block;margin-bottom:3px}
 .pop .ck{color:#1a9fff;font-weight:700;margin-right:6px}
+
+/* ===== v26: restrained Steam-client loading screen ===== */
+#splash{background:#171a21!important;transition:opacity .35s ease!important}
+#splash:before,#splash:after,#splash #sbg,#splash #swp,#splash #spt{display:none!important}
+#splash .sc{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;transform:translateY(-8px)}
+#splash .lw{position:relative!important;width:88px!important;height:88px!important;margin:0 0 32px!important;animation:steamBoot .45s ease-out both!important}
+#splash .slg{display:block!important;width:100%!important;height:100%!important;border-radius:50%!important;object-fit:cover!important;box-shadow:0 0 0 1px #ffffff12!important;filter:none!important;animation:none!important}
+#splash .ring{display:block!important;position:absolute!important;inset:auto!important;left:50%!important;top:calc(100% + 10px)!important;width:14px!important;height:14px!important;margin-left:-7px!important;border:2px solid #ffffff20!important;border-top-color:#66c0f4!important;border-radius:50%!important;box-shadow:none!important;animation:spin .8s linear infinite!important}
+#splash .lt{display:block!important;margin:0!important;color:#8f98a0!important;font-size:12px!important;font-weight:400!important;letter-spacing:.02em!important;text-transform:none!important;animation:none!important}
+#splash .sbar{width:112px!important;height:2px!important;margin-top:13px!important;background:#ffffff18!important;border-radius:2px!important;overflow:hidden!important}
+#splash .sbar i{width:34%!important;background:#66c0f4!important;box-shadow:none!important;animation:steamLoading 1.15s ease-in-out infinite!important}
+#splash .lu,#splash .spv{display:none!important}
+#splash.out{opacity:0!important;transform:none!important;filter:none!important}
+@keyframes steamBoot{from{opacity:0;transform:scale(.94)}to{opacity:1;transform:scale(1)}}
+@keyframes steamLoading{0%{transform:translateX(-120%)}100%{transform:translateX(330%)}}
+@media(prefers-reduced-motion:reduce){#splash .lw{animation:none!important}#splash .ring,#splash .sbar i{animation:none!important}}
 </style></head>
 <body>
 
