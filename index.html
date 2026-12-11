@@ -1098,6 +1098,10 @@ body.ist .st-store-error a:hover,body.ist .st-empty a:hover{color:#fff!important
  body.ist .hc.st-featured .hcs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
 
+
+/* v39: Store connection recovery */
+body.ist .st-retry{padding:9px 15px!important;border:1px solid #67a9d2!important;background:linear-gradient(180deg,#315e7c,#21435b)!important;color:#eef7fc!important;font-size:10px!important;font-weight:700!important;letter-spacing:.06em!important;cursor:pointer!important}
+body.ist .st-retry:hover{background:#39769e!important}
 </style></head>
 <body>
 
@@ -1488,7 +1492,7 @@ async function storeDlcForGames(){
 async function storeHome(){
  const box=stIn();if(!box)return;
  try{
-  const data=await sj(`${SU}api/featuredcategories?l=english${ccq()}`);
+  const data=await sj(`${SU}api/featuredcategories?cc=${encodeURIComponent(ccs())}&l=english${ccq()}`);
   if(!stIn())return;
   SJ=data||{};
   const specials=safeStoreItems(data.specials&&data.specials.items);
@@ -1532,7 +1536,7 @@ async function storeHome(){
   storeWishlistDeals();
   storeDlcForGames();
  }catch(e){
-  if(stIn())box.innerHTML='<div class="st-store-error"><b>Couldn’t load the Steam Store.</b><span>Check your connection, or open the official Steam Store.</span><a data-go="https://store.steampowered.com/">OPEN STEAM STORE ↗</a></div>';
+  if(stIn())box.innerHTML='<div class="st-store-error"><b>Steam Store could not connect</b><span>The live Steam feed did not respond. Check your connection and try again.</span><button class="st-retry" data-st="retry">RETRY CONNECTION</button><a data-go="https://store.steampowered.com/">OPEN OFFICIAL STEAM STORE ↗</a></div>';
  }
 }
 async function ssearch(q){let it=[];for(const c of [...new Set([ccs(),'us'])]){const j=await sj(`${SU}api/storesearch/?term=${encodeURIComponent(q)}&l=english&cc=${c}`);it=safeStoreItems(j&&j.items);if(it.length)break}return it}
@@ -1540,7 +1544,7 @@ const sItem=x=>`<div class="sres" data-sa="${x.id}"><img src="${esc(x.tiny_image
 let lsT;function liveSearch(){clearTimeout(lsT);const q=(($('#sq')||{}).value||'').trim(),d=$('#sdd');if(!d)return;if(q.length<2){d.hidden=true;return}
  lsT=setTimeout(async()=>{try{const it=(await ssearch(q)).slice(0,6);if(!$('#sdd')||(($('#sq')||{}).value||'').trim()!=q)return;d.innerHTML=`<h5>Search results</h5>${it.map(sItem).join('')||'<div class="sgn" style="padding:8px">No results.</div>'}<a class="sadv" data-go="${SU}search/?term=${encodeURIComponent(q)}">Advanced Search</a>`;d.hidden=false}catch(e){}},300)}
 async function storeSearch(){const q=(($('#sq')||{}).value||'').trim();if($('#sdd'))$('#sdd').hidden=true;if(!q){storeHome();return}const b=stIn();b.innerHTML='<div class="sgn">Searching…</div>';
- try{const it=await ssearch(q);if(!stIn())return;b.innerHTML=it.length?it.map(sItem).join(''):'<div class="sgn">No results.</div>'}catch(e){if(stIn())b.innerHTML='<div class="sgn">Search failed. Check your connection.</div>'}}
+ try{const it=await ssearch(q);if(!stIn())return;b.innerHTML=it.length?it.map(sItem).join(''):'<div class="sgn">No results.</div>'}catch(e){if(stIn())b.innerHTML='<div class="st-store-error"><b>Steam search could not connect</b><span>Check your connection and retry.</span><button class="st-retry" data-st="retry">RETRY</button><a data-go="https://store.steampowered.com/search/?term='+encodeURIComponent(q)+'">SEARCH ON STEAM ↗</a></div>'}}
 function storeWl(){const w=S.wl||[];stIn().innerHTML=`<div class="wlh">${S.pfp?`<div class="wla" style="background-image:url('${esc(S.pfp)}')"></div>`:`<div class="wla wlg">${esc((S.user||'G')[0].toUpperCase())}</div>`}<h2>${esc((S.user||'Guest').toUpperCase())}’S WISHLIST</h2></div>`+(w.length?w.map(x=>`<div class="sres" data-sa="${esc(x.id)}"><img src="${esc(x.img||'')}" onerror="this.remove()"><span>${esc(x.name)}</span><button class="btn" style="margin:0 0 0 auto" data-st="rm" data-i="${esc(x.id)}">✕</button></div>`).join(''):`<div class="wle"><b>Your wishlist is empty.</b><p>Fill up your wishlist by browsing the store and using the “Add to your Wishlist” button.</p><button class="btn g" data-sm="store">BROWSE THE STORE</button></div>`)+stFoot()}
 const kvr=(k,v)=>v?`<div class="skv"><span>${k}</span><div>${v}</div></div>`:'';
 const rvc=d=>/negative/i.test(d||'')?'#a34c25':/mixed/i.test(d||'')?'#b9a074':'#66c0f4';
@@ -1584,7 +1588,7 @@ document.addEventListener('click',e=>{const t=e.target,dd=$('#sdd');if(dd&&!t.cl
  const mi=t.closest('[data-mi]');if(mi){smSet(+mi.dataset.mi,1);return}const tb2=t.closest('.tpb');if(tb2){const p=tb2.closest('.rt').querySelector('.pl');if(p)p.click();return}
  const tb=t.closest('[data-tab]');if(tb){tabList(tb.dataset.tab);return}
  const a=t.closest('[data-sa],[data-st]');if(!a)return;const D=a.dataset;if(D.sa){nav('sa:'+D.sa);return}
- if(D.st=='q')storeSearch();else if(D.st=='wl')nav(V=='wl'?'store':'wl');else if(D.st=='buy')go(SL.store(D.i));else if(D.st=='hub')go(SL.hub(D.i));else if(D.st=='hl'){hcView(hc.i-1);clearInterval(hc.t)}else if(D.st=='hr'){hcView(hc.i+1);clearInterval(hc.t)}
+ if(D.st=='q')storeSearch();else if(D.st=='retry'){SCH={};storeHome()}else if(D.st=='wl')nav(V=='wl'?'store':'wl');else if(D.st=='buy')go(SL.store(D.i));else if(D.st=='hub')go(SL.hub(D.i));else if(D.st=='hl'){hcView(hc.i-1);clearInterval(hc.t)}else if(D.st=='hr'){hcView(hc.i+1);clearInterval(hc.t)}
  else if(D.st=='rm'){S.wl=(S.wl||[]).filter(w=>w.id!=D.i);save();storeWl();wlNav()}
  else if(D.st=='fav'){S.wl=S.wl||[];const i=S.wl.findIndex(w=>w.id==D.i);if(i>=0){S.wl.splice(i,1);toast('Removed from wishlist')}else{S.wl.push({id:D.i,name:D.n,img:D.m});toast('Added to wishlist')}save();const on=i<0;a.classList.toggle('wlon',on);a.innerHTML=`<span class="wst${on?' on':''}">${on?'★':'☆'}</span> ${on?'On Wishlist':'Add to your wishlist'}`;wlNav()}});
 
@@ -1644,7 +1648,7 @@ const nraw=f=>new Promise((ok,no)=>{const id='n'+Math.random().toString(36).slic
 const nimg=u=>(typeof Android!=='undefined'&&typeof Android.fetchImg=='function'&&/^https:\/\//.test(u))?nraw(id=>Android.fetchImg(id,u)).then(r=>/^data:image\//.test(r)?r:null).catch(()=>null):Promise.resolve(null);
 const fromUrl=(u,w,h,t)=>new Promise(async ok=>{const s0=(await nimg(u))||u,i=new Image();if(!/^data:/.test(s0))i.crossOrigin='anonymous';i.onload=()=>{try{const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d'),s=Math.max(w/i.width,h/i.height),dw=i.width*s,dh=i.height*s;x.drawImage(i,(w-dw)/2,(h-dh)/2,dw,dh);ok(c.toDataURL(t,.85))}catch(e){ok(null)}};i.onerror=()=>ok(null);setTimeout(()=>ok(null),12000);i.src=s0});
 const tfetch=u=>{const c=new AbortController(),t=setTimeout(()=>c.abort(),8000);return fetch(u,{signal:c.signal}).then(r=>r.ok?r.json():Promise.reject()).finally(()=>clearTimeout(t))};
-const PX=['https://corsproxy.io/?url=','https://api.allorigins.win/raw?url='];
+const PX=['https://corsproxy.io/?url=','https://api.allorigins.win/raw?url=','https://api.codetabs.com/v1/proxy?quest='];
 async function viaPx(u){for(const p of PX){try{return await tfetch(p+encodeURIComponent(u))}catch(e){}}throw 0}
 const SH=/^https:\/\/(store|api)\.steampowered\.com\//,NAT=()=>window.Android&&typeof Android.fetchStart=='function';
 /* native path: the Android app downloads the Steam data itself (no browser CORS block) */
