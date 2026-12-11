@@ -36,15 +36,16 @@ The current application source is the self-contained [index.html](index.html) fi
 
 Some Steam information depends on profile privacy, network access, and valid API credentials.
 
-## Android installation
+## Android test builds
 
-Android builds are distributed as APK assets attached to GitHub Releases, rather than committed to the source tree:
+A debug APK is built automatically by GitHub Actions when the app source or Android build workflow changes on `main`. To download it:
 
-1. Open the repository's [Releases](../../releases) page.
-2. Download the APK attached to the latest release.
-3. Install it on a compatible Android device.
+1. Open the repository's [Actions](../../actions) page.
+2. Open the latest **Build Android APK** run.
+3. Under **Artifacts**, download `steam-library-debug-apk` and extract the APK.
+4. Install the APK on a compatible Android device.
 
-No public website is configured for this repository.
+You can also start a build manually from the **Build Android APK** workflow using **Run workflow**. These are unsigned debug builds for testing, not Play Store releases.
 
 ## Repository structure
 
