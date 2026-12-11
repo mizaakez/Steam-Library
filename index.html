@@ -1056,6 +1056,22 @@ body.ist .sreq>div{padding:14px!important;background:#112437!important;color:#b9
  body.ist .sreq{grid-template-columns:1fr!important}
 }
 
+
+/* v37: desktop Store/Library controls polish */
+#menubar .win-steam-brand{display:flex!important}
+#menubar .win-steam-brand svg{width:16px!important;height:16px!important}
+#menubar .win-menu-items{margin-left:0!important}
+#side .ghd{padding-left:27px!important;padding-right:105px!important}
+#side .ghd:after{content:"⌄"!important;opacity:1!important;left:10px!important}
+.gtl{gap:5px!important}
+.gtl i{width:21px!important;height:21px!important}
+.gtl i:hover{background:#ffffff12!important;color:#fff!important;border-color:#8ca7b8!important}
+#wn h4.sh2{display:flex!important;align-items:center!important;gap:9px!important}
+#wn .wn-gear{display:inline-flex!important;align-items:center!important;justify-content:center!important;width:22px!important;height:22px!important;margin-left:0!important;padding:0!important;border:0!important;border-radius:2px!important;background:transparent!important;color:#8f98a0!important;font-size:14px!important;cursor:pointer!important}
+#wn .wn-gear:hover{background:#ffffff12!important;color:#fff!important}
+#wn .wn-empty{padding:12px 0 18px!important;color:#7e91a1!important;font-size:12px!important}
+@media(max-width:700px){#side .ghd{padding-left:23px!important;padding-right:90px!important}}
+
 </style></head>
 <body>
 
@@ -1063,7 +1079,8 @@ body.ist .sreq>div{padding:14px!important;background:#112437!important;color:#b9
 <div id="app">
  <div id="menubar" role="menubar" aria-label="Steam application menu">
  
- <div class="win-menu-items">
+  <div class="win-steam-brand" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="16.3" cy="7.2" r="5.1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.3" cy="7.2" r="2" fill="none" stroke="currentColor" stroke-width="1.7"/><circle cx="6.5" cy="17.2" r="3.1" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m9.2 15.5 4.4-5.2M3.7 16.1l-2-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+<div class="win-menu-items">
   <button class="win-menu-item" data-topmenu="steam" role="menuitem">Steam</button>
   <button class="win-menu-item" data-topmenu="view" role="menuitem">View</button>
   <button class="win-menu-item" data-topmenu="friends" role="menuitem">Friends</button>
@@ -1898,6 +1915,15 @@ $('#pm').onclick=()=>pop($('#pm'),[['prof','View my profile'],['frs','Friends'],
  });
 })();
 
+(function(){
+ document.addEventListener('keydown',e=>{
+  if(e.key!=='Enter'&&e.key!==' ')return;
+  const card=e.target.closest&&e.target.closest('.scd[data-sa]');
+  if(card){e.preventDefault();nav('sa:'+card.dataset.sa);return}
+  const hero=e.target.closest&&e.target.closest('#hcm[data-sa]');
+  if(hero){e.preventDefault();nav('sa:'+hero.dataset.sa)}
+ });
+})();
 async function checkWl(){try{const L=(S.wl||[]).slice(0,10);S.wls=S.wls||{};for(const w of L){try{const j=await sj(`${SU}api/appdetails?appids=${w.id}&filters=price_overview${ccq()}`),p=j&&j[w.id]&&j[w.id].data&&j[w.id].data.price_overview;if(p&&p.discount_percent>0){if(S.wls[w.id]!=p.discount_percent){S.wls[w.id]=p.discount_percent;notify(w.name+' on your wishlist is on sale: -'+p.discount_percent+'% ('+p.final_formatted+')',{img:w.img,u:SU+'app/'+w.id});save()}}else if(S.wls[w.id]){delete S.wls[w.id];save()}}catch(e){}}}catch(e){}}setTimeout(checkWl,5000);document.body.dataset.st=S.st||'on';{const sb=()=>{const b=document.getElementById('bot'),t=document.getElementById('stt');if(b&&t)t.style.setProperty('bottom',b.offsetHeight+'px','important')};sb();addEventListener('resize',sb);setTimeout(sb,800)}$('#bell').onclick=bells;$('#mega').onclick=news;$('#bp').onclick=()=>{S.bpm=!S.bpm;save();render();toast(S.bpm?'Big Picture on':'Big Picture off')};
 $('#dlg').addEventListener('click',e=>{if(e.target.id=='dlg')close()});
 try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}
@@ -1977,7 +2003,7 @@ let FSD=0;addEventListener('pointerdown',()=>{if(FSD)return;FSD=1;try{const d=do
 
 /* v13: What's New shelf (Steam news for games with an App ID) */
 let NEWS=null,NEWSP=0;const unread=()=>((NEWS&&NEWS.items)||[]).filter(n=>!(S.nrd||[]).includes(n.url)),markRead=u=>{S.nrd=[...new Set([...(S.nrd||[]),...u])].slice(-200);save()};
-const wnHTML=()=>NEWS&&unread().length?`<div id="wn"><h4 class="sh2">What’s New <i>⌄</i></h4><div class="row">${unread().slice(0,8).map(n=>`<div class="wnc" data-wn="${esc(n.url)}"><small>${esc(n.game)}</small><b>${esc(n.title)}</b><span>${new Date(n.date*1000).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${n.feed?' · '+esc(n.feed):''}</span></div>`).join('')}</div></div>`:'<div id="wn"></div>';
+const wnHTML=()=>NEWS?`<div id="wn"><h4 class="sh2"><span>What’s New</span><button class="wn-gear" data-wn-settings aria-label="What’s New settings" title="What’s New settings">⚙</button></h4>${unread().length?`<div class="row">${unread().slice(0,8).map(n=>`<div class="wnc" data-wn="${esc(n.url)}"><small>${esc(n.game)}</small><b>${esc(n.title)}</b><span>${new Date(n.date*1000).toLocaleDateString(undefined,{month:'short',day:'numeric'})}${n.feed?' · '+esc(n.feed):''}</span></div>`).join('')}</div>`:'<div class="wn-empty">You’re all caught up.</div>'}</div>`:'<div id="wn"></div>';
 async function loadNews(){
  if(NEWSP||(NEWS&&Date.now()-NEWS.t<30*60*1e3))return;
  const gs=S.games.filter(g=>g.appid&&!g.hid).sort((a,b)=>(b.last||0)-(a.last||0)).slice(0,6);if(!gs.length)return;
@@ -1986,7 +2012,7 @@ async function loadNews(){
   const cut=Date.now()/1e3-180*86400,items=res.flat().filter(n=>n.title&&n.url&&n.date>cut).sort((a,b)=>b.date-a.date).slice(0,12);
   NEWS={t:Date.now(),items};{const seen=S.nsn||[],fresh=items.filter(n=>n.date>Date.now()/1e3-7*86400&&!seen.includes(n.url)).slice(0,4);fresh.forEach(n=>notify(n.game+' has a new update: '+n.title,{img:n.img,u:n.url}));if(fresh.length){S.nsn=[...seen,...fresh.map(n=>n.url)].slice(-100);save()}}if(window.newsOpen)newsOpen()
   const w=$('#wn');if(w&&!V&&!S.nr)w.outerHTML=wnHTML()}catch(e){}finally{NEWSP=0}}
-document.getElementById('main').addEventListener('click',e=>{const c=e.target.closest('[data-wn]');if(c){markRead([c.dataset.wn]);go(c.dataset.wn);render()}if(e.target.closest('#eag'))document.getElementById('add').click()});
+document.getElementById('main').addEventListener('click',e=>{const gear=e.target.closest('[data-wn-settings]');if(gear){pop(gear,[['read','Mark all as read'],['refresh','Refresh news']],'',v=>{if(v=='read'){markRead(unread().map(n=>n.url));render()}else{NEWS=null;loadNews().then(render)}},'lft');return}const c=e.target.closest('[data-wn]');if(c){markRead([c.dataset.wn]);go(c.dataset.wn);render()}if(e.target.closest('#eag'))document.getElementById('add').click()});
 
 /* v14: date style, alphabetical sidebar, keyboard-friendly dialogs, shelf pin button */
 const sdate=t=>{const d=new Date(t);return d.getDate()+' '+d.toLocaleString('en-US',{month:'short'})+', '+d.getFullYear()};
@@ -2088,10 +2114,11 @@ function hideCard(){['hcard','hback'].forEach(i=>{const e=document.getElementByI
  window.NSH=()=>'<div class="nsh"><h4 class="sh2" id="chs">Choose a shelf <i>⌄</i><span class="srt">SORT BY <b>'+SN[S.sort||'az']+' ⌄</b></span></h4><div class="nshb"><svg viewBox="0 0 150 110" fill="none" stroke="#dbe6ef" stroke-width="1.5" stroke-dasharray="5 5"><path d="M138 96C80 104 30 80 22 14"/><path d="M12 26 22 12 34 24"/></svg><p>Choose what to display on this shelf. You can change or delete the shelf from here too!</p></div></div>';
  window.ktip=(el,html)=>{const o=document.getElementById('ktip');o&&o.remove();const r=el.getBoundingClientRect(),d=document.createElement('div');d.id='ktip';d.innerHTML=html;document.body.appendChild(d);d.style.left=Math.min(innerWidth-d.offsetWidth-8,r.right+8)+'px';d.style.top=Math.max(6,r.top-4)+'px';clearTimeout(ktip.t);ktip.t=setTimeout(()=>d.remove(),3200)};
  function tools(){const g=document.querySelector('.ghd');if(!g||document.querySelector('.gtl'))return;const w=document.createElement('div');w.className='gtl';
-  w.innerHTML='<i id="gRec" title="Sort by recent activity."><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 4.5V8l2.5 1.5"/></svg></i><i id="gRdy" title="Show only ready to play games"><svg viewBox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M6 4.5v7l5.5-3.5z"/></svg></i>';g.appendChild(w);}
- function sync(){const a=document.getElementById('gRec'),b=document.getElementById('gRdy');a&&a.classList.toggle('on',!!S.rec);b&&b.classList.toggle('on',!!S.rdy)}
+  w.innerHTML='<i id="gSort" title="Sort your games"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M3 4h10M3 8h7M3 12h4M11 10l2 2 2-2"/></svg></i><i id="gRec" title="Sort by recent activity"><svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="8" cy="8" r="5.8"/><path d="M8 4.5V8l2.5 1.5"/></svg></i><i id="gRdy" title="Show only ready to play games"><svg viewBox="0 0 16 16" width="12" height="12"><path fill="currentColor" d="M6 4.5v7l5.5-3.5z"/></svg></i>';g.appendChild(w);}
+ function sync(){const z=document.getElementById('gSort'),a=document.getElementById('gRec'),b=document.getElementById('gRdy');z&&z.classList.toggle('on',true);a&&a.classList.toggle('on',!!S.rec);b&&b.classList.toggle('on',!!S.rdy)}
  new MutationObserver(()=>{tools();sync()}).observe(document.body,{childList:true,subtree:true});setTimeout(()=>{tools();sync()},600);
  document.addEventListener('click',e=>{const t=e.target;if(!t.closest)return;
+  if(t.closest('#gSort')){e.stopImmediatePropagation();pop(document.getElementById('gSort'),SOPT(),S.sort||'az',v=>{SSET(v);render()},'lft');return}
   if(t.closest('#gRec')){e.stopImmediatePropagation();S.rec=!S.rec;save();render();setTimeout(()=>{sync();ktip(document.getElementById('gRec'),'Sort by recent activity.')},40);snd('c');return}
   if(t.closest('#gRdy')){e.stopImmediatePropagation();S.rdy=!S.rdy;save();render();setTimeout(()=>{sync();ktip(document.getElementById('gRdy'),'<b>Show only ready to play games:</b>• Installed on this device<br>• Can be streamed from another device<br><br>You can change this behavior in Settings &gt; Library')},40);snd('c');return}
   if(t.closest('#adsh')){e.stopImmediatePropagation();S.ns=1;render();document.getElementById('main').scrollTop=0;snd('c');return}
