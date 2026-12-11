@@ -1,6 +1,23 @@
+# Operating system files
 .DS_Store
 Thumbs.db
+
+# Editor and IDE settings
 .vscode/
 .idea/
-*.log
 
+# Logs and temporary files
+*.log
+*.tmp
+
+# Android build output
+local.properties
+.gradle/
+build/
+app/build/
+
+# Signing credentials and generated packages
+*.jks
+*.keystore
+*.apk
+*.aab
