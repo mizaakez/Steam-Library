@@ -1,6 +1,6 @@
 # Steam Library Changelog
 
-Notable project changes are recorded here. Dates and version numbers will be added when a build is formally released.
+Notable project changes are recorded here. Unreleased work is listed separately from published versions.
 
 ## Unreleased
 
@@ -20,4 +20,6 @@ Notable project changes are recorded here. Dates and version numbers will be add
 
 ## Released versions
 
-No tagged releases are recorded in this changelog yet.
+### v0.1.0 — Early Access
+- Published 2026-12-10.
+- The existing release currently contains the previous APK build; the newly supplied APK still needs to replace that release asset.
