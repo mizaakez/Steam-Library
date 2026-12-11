@@ -1437,8 +1437,7 @@ const srtn=a=>[...a].sort((x,y)=>(x.sortName||x.name).localeCompare(y.sortName||
   else if(k=='fav'){n(880,.1,0,.05,'triangle');n(1320,.22,.08,.05,'triangle')}
   else if(k=='start'){n(262,.9,0,.04,'sine');n(392,.9,.12,.04,'sine');n(523,1.0,.26,.045,'sine');n(784,1.3,.42,.04,'sine');n(1046,1.5,.42,.012,'sine')}
  }catch(e){}}})();
-(()=>{const sp=$('#splash');if(!sp)return;const l=document.createElement('div');l.className='spl';l.textContent='Logging in…';const v=document.createElement('div');v.className='spv';v.textContent='STEAM';const b=document.createElement('div');b.className='bbar';b.innerHTML='<i></i>';sp.append(l,v,b);
- [['Loading user data…',900],['Syncing your library…',1700]].forEach(([t,d])=>setTimeout(()=>{l.textContent=t},d));try{snd('start')}catch(e){}})();
+/* Removed v28 duplicate splash injector: it added a second status label and progress bar over the profile row. */
 
 /* v25: Downloads page, username menu, category row */
 window.dlsHTML=()=>{const G2=(S.games||[]).slice().sort((a,b)=>String(a.name).localeCompare(String(b.name)));return `<div class="dlp"><div class="dlst"><div><small>NETWORK</small><b>0 bps</b></div><div><small>PEAK</small><b>0 bps</b></div><div><small>DISK USAGE</small><b>0 bps</b></div></div><div class="dlau">Auto-updates enabled</div><h5>Up Next <em>(0)</em></h5><p>There are no downloads in the queue</p><h5>Unscheduled <em>(${G2.length})</em></h5>${G2.map(g=>`<div class="dlr" data-dg="${esc(g.id)}"><img src="${esc(g.hero||g.cover||g.icon||'')}" onerror="this.style.visibility='hidden'"><b>${esc(g.name)}</b><u>⇩</u></div>`).join('')||'<p>Your library is empty.</p>'}</div>`};
