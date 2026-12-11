@@ -1072,6 +1072,32 @@ body.ist .sreq>div{padding:14px!important;background:#112437!important;color:#b9
 #wn .wn-empty{padding:12px 0 18px!important;color:#7e91a1!important;font-size:12px!important}
 @media(max-width:700px){#side .ghd{padding-left:23px!important;padding-right:90px!important}}
 
+
+/* v38: desktop Store trailer and content density */
+body.ist .hc.st-featured .hcm{isolation:isolate!important}
+body.ist .hc.st-featured .hcm video{position:absolute!important;z-index:1!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;opacity:0!important;transition:opacity .2s ease!important;pointer-events:none!important}
+body.ist .hc.st-featured .hcm.video-on video{opacity:1!important}
+body.ist .hc.st-featured .hcm:after{z-index:2!important}
+body.ist .hc.st-featured .hcs{position:relative!important;z-index:3!important}
+body.ist .hc.st-featured .hcf{position:relative!important;z-index:3!important}
+body.ist .st-home-2026{padding-top:2px!important}
+body.ist .st-shelf{clear:both!important}
+body.ist .st-card-grid .scd{min-height:120px!important}
+body.ist .st-card-grid .sc-art{width:100%!important}
+body.ist .st-card-grid .sc-info{min-height:62px!important}
+body.ist .st-store-error a:hover,body.ist .st-empty a:hover{color:#fff!important;text-decoration:underline!important}
+@media(min-width:1200px){
+ body.ist .st-card-grid{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+ body.ist .hc.st-featured{min-height:310px!important}
+ body.ist .hc.st-featured .hcm{min-height:310px!important}
+}
+@media(max-width:520px){
+ body.ist .stnav>span{font-size:10px!important;padding:0 5px!important}
+ body.ist .stcart{display:none!important}
+ body.ist .stwl{padding:5px!important}
+ body.ist .hc.st-featured .hcs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
+
 </style></head>
 <body>
 
@@ -1493,7 +1519,7 @@ async function storeHome(){
    ${storeShelf('POPULAR UPCOMING',upcoming,SU+'search/?filter=popularupcoming',6)}
    ${storeShelf('TOP SELLERS',top,SU+'search/?filter=topsellers',6)}
    ${storeShelf('POPULAR NEW RELEASES',fresh,SU+'search/?filter=popularnew',6)}
-   ${data.free_games&&data.free_games.items&&data.free_games.items.length?storeShelf('TRENDING FREE',safeStoreItems(data.free_games.items),SU+'genre/Free%20to%20Play/',6):''}
+   ${data.free_games&&data.free_games.items&&data.free_games.items.length?storeShelf('FREE TO PLAY',safeStoreItems(data.free_games.items),SU+'genre/Free%20to%20Play/',6):''}
    <section class="st-discovery"><div><small>KEEP DISCOVERING</small><h2>DISCOVERY QUEUE</h2><p>Browse a hand-picked queue of games and find something new to play.</p></div><a data-go="${SU}explore/">START YOUR QUEUE ↗</a></section>
    <div class="stabs"><span class="stab" data-tab="new_releases">Popular New Releases</span><span class="stab" data-tab="top_sellers">Top Sellers</span><span class="stab" data-tab="coming_soon">Popular Upcoming</span><span class="stab" data-tab="specials">Specials</span></div>
    <div id="stl"></div>${catRow()}${stFoot()}
@@ -1922,6 +1948,28 @@ $('#pm').onclick=()=>pop($('#pm'),[['prof','View my profile'],['frs','Friends'],
   if(card){e.preventDefault();nav('sa:'+card.dataset.sa);return}
   const hero=e.target.closest&&e.target.closest('#hcm[data-sa]');
   if(hero){e.preventDefault();nav('sa:'+hero.dataset.sa)}
+ });
+})();
+(function(){
+ document.addEventListener('pointerover',e=>{
+  const el=e.target.closest&&e.target.closest('#hcm');
+  if(!el||!el.dataset.preview||!window.matchMedia('(hover:hover)').matches)return;
+  let video=el.querySelector('video');
+  if(!video){
+   video=document.createElement('video');
+   video.className='hc-video-preview';
+   video.muted=true;video.loop=true;video.playsInline=true;video.preload='none';
+   video.src=el.dataset.preview;el.appendChild(video);
+  }
+  el.classList.add('video-on');
+  const play=video.play();if(play&&play.catch)play.catch(()=>{});
+ });
+ document.addEventListener('pointerout',e=>{
+  const el=e.target.closest&&e.target.closest('#hcm');
+  if(!el||el.contains(e.relatedTarget))return;
+  const video=el.querySelector('video');
+  if(video){video.pause();try{video.currentTime=0}catch(_){}}
+  el.classList.remove('video-on');
  });
 })();
 async function checkWl(){try{const L=(S.wl||[]).slice(0,10);S.wls=S.wls||{};for(const w of L){try{const j=await sj(`${SU}api/appdetails?appids=${w.id}&filters=price_overview${ccq()}`),p=j&&j[w.id]&&j[w.id].data&&j[w.id].data.price_overview;if(p&&p.discount_percent>0){if(S.wls[w.id]!=p.discount_percent){S.wls[w.id]=p.discount_percent;notify(w.name+' on your wishlist is on sale: -'+p.discount_percent+'% ('+p.final_formatted+')',{img:w.img,u:SU+'app/'+w.id});save()}}else if(S.wls[w.id]){delete S.wls[w.id];save()}}catch(e){}}}catch(e){}}setTimeout(checkWl,5000);document.body.dataset.st=S.st||'on';{const sb=()=>{const b=document.getElementById('bot'),t=document.getElementById('stt');if(b&&t)t.style.setProperty('bottom',b.offsetHeight+'px','important')};sb();addEventListener('resize',sb);setTimeout(sb,800)}$('#bell').onclick=bells;$('#mega').onclick=news;$('#bp').onclick=()=>{S.bpm=!S.bpm;save();render();toast(S.bpm?'Big Picture on':'Big Picture off')};
