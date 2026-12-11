@@ -2,13 +2,13 @@
 
 A Steam-inspired Android game library with a desktop-style interface, Steam profile integration, customizable artwork, and collection management.
 
-> **Project status:** Private development. The repository is not published as a website.
+> **Project status:** Private development. GitHub Pages is not enabled.
 
 ## Overview
 
-Steam Library brings a personal game collection into one interface. It combines library organization, game details, Steam-connected features, and a range of display and personalization options.
+Steam Library brings a personal game collection into one interface. It combines library organization, game details, Steam-connected features, and display and personalization options.
 
-The main application source is [index.html](index.html). Android installation packages are maintained separately from the web source.
+The current application source is the self-contained [index.html](index.html) file. It includes the interface styles and application scripts.
 
 ## Features
 
@@ -27,7 +27,7 @@ The main application source is [index.html](index.html). Android installation pa
 ### Personalization
 - Set custom game covers, icons, banners, and logos.
 - Adjust library display options and tile sizes.
-- Use Big Picture mode for a larger, simplified library view.
+- Use Big Picture mode for a larger library view.
 
 ### Activity and data
 - Review game activity and available playtime information.
@@ -38,34 +38,31 @@ Some Steam information depends on profile privacy, network access, and valid API
 
 ## Android installation
 
-The Android APK is distributed separately from the source code. When a project release is available:
+Android builds should be distributed as APK assets attached to GitHub Releases, rather than committed to the source tree. Once a release is available:
 
 1. Open the repository's [Releases](../../releases) page.
 2. Download the APK attached to the release.
 3. Install it on a compatible Android device.
 
-For now, this repository remains private and no public website is enabled.
+No public website is configured for this repository.
 
-## Source layout
+## Repository structure
 
 ~~~text
 Steam-Library/
 ├── .github/
 │   └── ISSUE_TEMPLATE/
-├── assets/
-│   ├── css/
-│   └── js/
 ├── docs/
 │   ├── CHANGELOG.md
-│   └── ROADMAP.md
+│   ├── ROADMAP.md
+│   └── RELEASING.md
 ├── index.html
 ├── README.md
 ├── CONTRIBUTING.md
+├── SECURITY.md
 ├── LICENSE
 └── .gitignore
 ~~~
-
-The current uploaded application is self-contained in index.html; the assets/ directory is retained for future modular source organization.
 
 ## Configuration
 
@@ -75,11 +72,11 @@ Optional integrations can be configured inside the application, including:
 - SteamGridDB artwork API key
 - Store region
 
-Keep API keys private. Do not commit credentials, personal tokens, or private configuration files.
+Keep API keys private. Do not commit credentials, personal tokens, signing keys, or private configuration files.
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines and [docs/ROADMAP.md](docs/ROADMAP.md) for planned project work.
+See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines, [docs/ROADMAP.md](docs/ROADMAP.md) for planned work, and [docs/CHANGELOG.md](docs/CHANGELOG.md) for project changes.
 
 ## License
 
