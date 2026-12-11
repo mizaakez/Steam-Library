@@ -1214,6 +1214,28 @@ body.ist .st-retry:hover{background:#39769e!important}
  #top #bp{display:none!important}
 }
 
+
+/* ===== v41: rebuilt Windows desktop startup/loading surface ===== */
+#splash{background:#171a21!important;overflow:hidden!important;isolation:isolate!important;display:flex!important;align-items:center!important;justify-content:center!important;transition:opacity .28s ease!important}
+#splash #sbg,#splash #swp,#splash #spt{display:none!important}
+#splash:before{content:"STEAM"!important;display:flex!important;position:absolute!important;z-index:4!important;left:0!important;right:0!important;top:0!important;height:34px!important;align-items:center!important;padding:0 15px 0 38px!important;background:#171a21!important;border-bottom:1px solid #080b0f!important;color:#c7d5e0!important;font:500 12px/1 "Motiva Sans",Arial,sans-serif!important;letter-spacing:.025em!important;box-shadow:0 1px 0 #ffffff08!important}
+#splash:after{content:"—   □   ×"!important;display:block!important;position:absolute!important;z-index:5!important;top:0!important;right:0!important;width:140px!important;height:34px!important;padding:0 15px!important;background:transparent!important;color:#9ba6b1!important;font:14px/34px "Segoe UI",Arial,sans-serif!important;text-align:right!important;letter-spacing:5px!important;pointer-events:none!important}
+#splash .sc{position:relative!important;inset:auto!important;z-index:2!important;width:min(420px,88vw)!important;min-height:190px!important;display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:0!important;padding:28px 24px!important;transform:translateY(5px)!important;background:#1b2838!important;border:1px solid #293746!important;box-shadow:0 16px 48px #0007!important}
+#splash .lw{width:54px!important;height:54px!important;margin:0 0 22px!important;animation:steamBoot .35s ease-out both!important}
+#splash .slg{display:block!important;width:100%!important;height:100%!important;object-fit:contain!important;border-radius:0!important;filter:grayscale(1) brightness(1.9)!important;mix-blend-mode:screen!important;box-shadow:none!important;animation:none!important}
+#splash .ring{display:block!important;position:absolute!important;inset:-7px!important;width:auto!important;height:auto!important;margin:0!important;border:2px solid transparent!important;border-top-color:#66c0f4!important;border-right-color:#66c0f466!important;border-radius:50%!important;background:none!important;box-shadow:none!important;animation:steamLoaderSpin .9s linear infinite!important}
+#splash .lt{display:block!important;margin:0!important;color:#e5e9ed!important;font-size:14px!important;font-weight:500!important;line-height:20px!important;letter-spacing:0!important;text-align:center!important;text-shadow:none!important}
+#splash .sbar{display:block!important;position:relative!important;width:180px!important;height:2px!important;margin:16px 0 0!important;background:#ffffff18!important;border-radius:0!important;overflow:hidden!important}
+#splash .sbar i{display:block!important;width:34%!important;height:100%!important;background:#66c0f4!important;box-shadow:0 0 8px #66c0f455!important;animation:steamLoading 1.25s ease-in-out infinite!important}
+#splash .lu{display:flex!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:auto!important;height:24px!important;min-height:24px!important;margin:18px 0 0!important;padding:0!important;color:#8f98a0!important;font-size:11px!important;line-height:24px!important;white-space:nowrap!important}
+#splash #sa{width:22px!important;height:22px!important;min-width:22px!important;min-height:22px!important;border:1px solid #526170!important;background-color:#263746!important;box-shadow:none!important;font:600 10px/20px Arial!important}
+#splash #sn{color:#b8c6d3!important;font-size:11px!important}
+#splash .spl{display:block!important;position:absolute!important;left:16px!important;right:auto!important;top:calc(100% + 28px)!important;bottom:auto!important;color:#647789!important;font-size:10px!important;letter-spacing:.08em!important;text-transform:uppercase!important}
+#splash .spv{display:none!important}
+#splash.out{opacity:0!important;transform:none!important;filter:none!important}
+@media(max-width:520px){#splash .sc{width:min(360px,88vw)!important;min-height:176px!important;padding:24px 16px!important}#splash:before{padding-left:14px!important}#splash .spl{top:calc(100% + 22px)!important}}
+@media(prefers-reduced-motion:reduce){#splash .lw,#splash .ring,#splash .sbar i{animation:none!important}}
+
 </style></head>
 <body>
 
