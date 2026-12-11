@@ -38,10 +38,10 @@ Some Steam information depends on profile privacy, network access, and valid API
 
 ## Android installation
 
-Android builds should be distributed as APK assets attached to GitHub Releases, rather than committed to the source tree. Once a release is available:
+Android builds are distributed as APK assets attached to GitHub Releases, rather than committed to the source tree:
 
 1. Open the repository's [Releases](../../releases) page.
-2. Download the APK attached to the release.
+2. Download the APK attached to the latest release.
 3. Install it on a compatible Android device.
 
 No public website is configured for this repository.
