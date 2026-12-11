@@ -1102,6 +1102,118 @@ body.ist .st-store-error a:hover,body.ist .st-empty a:hover{color:#fff!important
 /* v39: Store connection recovery */
 body.ist .st-retry{padding:9px 15px!important;border:1px solid #67a9d2!important;background:linear-gradient(180deg,#315e7c,#21435b)!important;color:#eef7fc!important;font-size:10px!important;font-weight:700!important;letter-spacing:.06em!important;cursor:pointer!important}
 body.ist .st-retry:hover{background:#39769e!important}
+
+/* v40: Steam desktop chrome refresh — navigation and status bar */
+:root{--steam-status-height:28px!important}
+#app{grid-template-rows:25px 46px minmax(0,1fr)!important}
+#menubar{
+ height:25px!important;min-height:25px!important;
+ padding:0 12px!important;gap:0!important;
+ background:#171a21!important;border-bottom:1px solid #0b1017!important;
+ color:#c6d4df!important
+}
+#menubar .win-steam-brand{width:17px!important;height:17px!important;margin-right:8px!important;color:#c6d4df!important}
+#menubar .win-steam-brand svg{width:16px!important;height:16px!important}
+#menubar .win-menu-items{display:flex!important;align-items:center!important;gap:1px!important;height:100%!important}
+#menubar .win-menu-item{
+ height:24px!important;padding:0 8px!important;border:0!important;border-radius:2px!important;
+ background:transparent!important;color:#c6d4df!important;font-size:11px!important;
+ font-weight:400!important;letter-spacing:0!important;line-height:24px!important
+}
+#menubar .win-menu-item:hover,#menubar .win-menu-item:focus-visible{background:#ffffff12!important;color:#fff!important}
+#menubar .win-menubar-spacer{flex:1!important}
+#top{
+ position:relative!important;display:flex!important;align-items:center!important;
+ min-width:0!important;height:46px!important;padding:0 18px!important;gap:0!important;
+ background:linear-gradient(180deg,#202b38 0%,#1b2838 100%)!important;
+ border-bottom:1px solid #101923!important;box-shadow:0 1px 3px #0003!important;
+ color:#aebdca!important
+}
+#top .ar{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:30px!important;min-width:30px!important;height:30px!important;margin:0 3px 0 0!important;
+ border:0!important;border-radius:3px!important;background:transparent!important;
+ color:#8f98a0!important;cursor:pointer!important
+}
+#top .ar:hover:not(.dim){background:#ffffff12!important;color:#fff!important}
+#top .ar svg{width:18px!important;height:18px!important}
+#top #st,#top #lb,#top #cm{
+ position:relative!important;display:flex!important;align-items:center!important;justify-content:center!important;
+ align-self:stretch!important;height:46px!important;margin:0 3px!important;padding:0 14px!important;
+ border:0!important;border-radius:0!important;background:transparent!important;
+ color:#aebdca!important;font-size:13px!important;font-weight:600!important;
+ letter-spacing:.035em!important;white-space:nowrap!important;cursor:pointer!important
+}
+#top #st:hover,#top #lb:hover,#top #cm:hover{color:#fff!important;background:#ffffff08!important}
+#top #st.on,#top #lb.on,#top #cm.on{color:#fff!important}
+#top #st.on:after,#top #lb.on:after,#top #cm.on:after{
+ content:""!important;position:absolute!important;left:13px!important;right:13px!important;bottom:0!important;
+ height:2px!important;background:#66c0f4!important;box-shadow:0 -1px 8px #66c0f455!important
+}
+#top #nm{max-width:220px!important;margin:0 0 0 7px!important;padding:0 7px!important;color:#c6d4df!important;font-size:11px!important;font-weight:500!important}
+#top .sp{flex:1 1 auto!important;min-width:12px!important}
+#top #mega,#top #bell,#top #bp{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ width:32px!important;min-width:32px!important;height:32px!important;margin:0 2px!important;
+ border:0!important;border-radius:3px!important;background:transparent!important;
+ color:#aebdca!important;cursor:pointer!important
+}
+#top #mega:hover,#top #bell:hover,#top #bp:hover{background:#ffffff12!important;color:#fff!important}
+#top #mega svg,#top #bell svg,#top #bp svg{width:17px!important;height:17px!important}
+#top #pm{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ width:auto!important;min-width:0!important;height:32px!important;margin:0 3px 0 5px!important;
+ padding:0 8px 0 5px!important;border:1px solid transparent!important;border-radius:3px!important;
+ background:transparent!important;color:#c6d4df!important;cursor:pointer!important
+}
+#top #pm:hover{background:#ffffff10!important;border-color:#ffffff12!important}
+#top #pfp{width:23px!important;height:23px!important;min-width:23px!important;border:1px solid #536577!important;border-radius:50%!important}
+#top #pn{display:inline-block!important;max-width:116px!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important;color:#c6d4df!important;font-size:11px!important}
+#top #pm em{display:block!important;color:#8f98a0!important;font-size:10px!important;font-style:normal!important}
+#top #bd{top:4px!important;right:4px!important}
+#bot{
+ position:fixed!important;left:var(--steam-sidebar-width)!important;right:0!important;bottom:env(safe-area-inset-bottom,0px)!important;
+ display:flex!important;align-items:center!important;justify-content:space-between!important;
+ height:var(--steam-status-height)!important;min-height:var(--steam-status-height)!important;
+ padding:0 8px!important;background:#171a21!important;border-top:1px solid #303b47!important;
+ box-shadow:0 -1px 2px #0002!important;z-index:30!important
+}
+#bot #dl{
+ position:static!important;left:auto!important;top:auto!important;bottom:auto!important;transform:none!important;
+ display:flex!important;align-items:center!important;justify-content:flex-start!important;
+ width:auto!important;min-width:0!important;height:100%!important;padding:0 9px!important;margin:0!important;
+ background:transparent!important;color:#aebdca!important;font-size:11px!important;cursor:pointer!important
+}
+#bot #dl:hover{background:#ffffff10!important;color:#fff!important}
+#bot #dl .dl-icon{width:15px!important;height:15px!important}
+#bot #fcb{
+ display:flex!important;align-items:center!important;justify-content:center!important;gap:7px!important;
+ min-width:132px!important;height:100%!important;margin:0!important;padding:0 12px!important;
+ border:0!important;border-left:1px solid #303b47!important;border-radius:0!important;
+ background:transparent!important;color:#aebdca!important;font-size:11px!important;font-weight:400!important
+}
+#bot #fcb:hover,#bot #fcb.act{background:#ffffff10!important;color:#fff!important}
+#bot #fcb .fc-icon{width:17px!important;height:17px!important}
+#bot #fcb .fc-label{display:inline!important}
+#bot #fcb .fc-grip{display:block!important;opacity:.35!important}
+@media(max-width:760px){
+ #top{padding:0 6px!important}
+ #top .ar{width:24px!important;min-width:24px!important;margin-right:0!important}
+ #top #st,#top #lb,#top #cm{padding:0 7px!important;margin:0 1px!important;font-size:10px!important;letter-spacing:0!important}
+ #top #nm{display:none!important}
+ #top #mega,#top #bell,#top #bp{width:26px!important;min-width:26px!important;margin:0!important}
+ #top #pm{margin-left:1px!important;padding:0 3px!important}
+ #top #pn,#top #pm em{display:none!important}
+ #bot #fcb{min-width:38px!important;padding:0 8px!important}
+ #bot #fcb .fc-label,#bot #fcb .fc-grip{display:none!important}
+}
+@media(max-width:430px){
+ #menubar{padding:0 5px!important}
+ #menubar .win-menu-item{padding:0 5px!important;font-size:10px!important}
+ #top #st,#top #lb,#top #cm{padding:0 5px!important;font-size:9px!important}
+ #top #bp{display:none!important}
+}
+
 </style></head>
 <body>
 
