@@ -1,88 +1,111 @@
 # Steam Library
 
-A Steam-inspired Android game library with a desktop-style interface, Steam profile integration, customizable artwork, and collection management.
+**A Steam-inspired game library and Android launcher.**
 
-> **Project status:** Private development. GitHub Pages is not enabled.
+Steam Library is an independent project for organizing a personal game collection in a familiar desktop-style interface, managing game artwork, connecting available Steam information, and launching supported Android apps.
 
-## Overview
+> **Project status:** Private development. The repository is not published as a public website, and debug APKs are for testing only.
 
-Steam Library brings a personal game collection into one interface. It combines library organization, game details, Steam-connected features, and display and personalization options.
+## Project at a glance
 
-The current application source is the self-contained [index.html](index.html) file. It includes the interface styles and application scripts.
+- **Platform:** Android, with a responsive desktop-style interface
+- **Application entry point:** [index.html](index.html)
+- **Android packaging:** Capacitor and GitHub Actions
+- **Data storage:** Local device storage, with backup and restore options in the app
+- **Distribution:** Private GitHub Actions artifacts during development
 
 ## Features
 
-### Library management
-- Add, edit, and remove games.
-- Organize games into collections.
-- Mark games as favorites or hide them from the main library.
-- Search, filter, sort, and browse recent activity.
+### Game library
+- Add, edit, and remove entries in a personal library.
+- Organize games into collections and favorites.
+- Search, filter, sort, and browse the collection.
+- Customize game covers, icons, banners, and other artwork.
+- View game details and recent activity.
 
-### Steam integration
-- Link a Steam profile and sync available public profile information.
-- Look up Steam App IDs.
-- Open Steam Store pages, DLC information, and Community Hubs.
-- Browse and manage a wishlist.
+### Launcher experience
+- Use a desktop-inspired Steam-style layout on Android.
+- Configure supported Android app package names for launch handoff.
+- Browse a personal game collection in a unified interface.
+- Use an expanded Big Picture-style view where available.
 
-### Personalization
-- Set custom game covers, icons, banners, and logos.
-- Adjust library display options and tile sizes.
-- Use Big Picture mode for a larger library view.
+### Steam-connected information
+- Configure a Steam profile and view information available through the connected profile.
+- Look up Steam App IDs and open related Store pages, DLC information, and Community Hubs.
+- Browse wishlist-related information where supported.
+- Configure optional Steam and artwork service credentials in the app.
 
-### Activity and data
-- Review game activity and available playtime information.
-- Back up and restore library data.
-- Configure Steam and artwork integration settings.
+Availability depends on network access, profile privacy, valid credentials, and the capabilities of the connected services.
 
-Some Steam information depends on profile privacy, network access, and valid API credentials.
+## Important scope and limitations
 
-## Android test builds
+Steam Library is **not the official Steam client** and is not a replacement for Steam. It does not install or run Windows PC games, bypass platform restrictions, or provide access to paid games. Game launching is limited to supported Android app handoff on the device. Steam-related information and external links require the relevant service to be available.
 
-A debug APK is built automatically by GitHub Actions when the app source or Android build workflow changes on `main`. To download it:
+The project is not affiliated with, endorsed by, or sponsored by Valve Corporation.
 
-1. Open the repository's [Actions](../../actions) page.
-2. Open the latest **Build Android APK** run.
-3. Under **Artifacts**, download `steam-library-debug-apk` and extract the APK.
-4. Install the APK on a compatible Android device.
+## Repository layout
 
-You can also start a build manually from the **Build Android APK** workflow using **Run workflow**. These are unsigned debug builds for testing, not Play Store releases.
-
-## Repository structure
-
-~~~text
+```text
 Steam-Library/
 ├── .github/
-│   └── ISSUE_TEMPLATE/
+│   ├── ISSUE_TEMPLATE/
+│   └── workflows/
+│       └── android-apk.yml
+├── assets/
+│   ├── css/style.css       # Preserved earlier split stylesheet
+│   └── js/app.js           # Preserved earlier split application script
 ├── docs/
+│   ├── ARCHITECTURE.md
 │   ├── CHANGELOG.md
 │   ├── ROADMAP.md
 │   └── RELEASING.md
-├── index.html
+├── index.html              # Current self-contained application
 ├── README.md
 ├── CONTRIBUTING.md
 ├── SECURITY.md
 ├── LICENSE
 └── .gitignore
-~~~
+```
 
-## Configuration
+The current application is self-contained in `index.html`. The files under `assets/` are retained from an earlier split-file version for project history and reference; they are not loaded by the current entry point.
 
-Optional integrations can be configured inside the application, including:
-- Steam profile link
-- Steam Web API key
-- SteamGridDB artwork API key
-- Store region
+## Download an Android test build
 
-Keep API keys private. Do not commit credentials, personal tokens, signing keys, or private configuration files.
+A debug APK is generated by the **Build Android APK** GitHub Actions workflow when `index.html` or the workflow changes on the `main` branch.
+
+1. Open the repository's [Actions page](../../actions).
+2. Select the latest successful **Build Android APK** run.
+3. Find the `steam-library-debug-apk` artifact.
+4. Download the ZIP archive and extract the APK.
+5. Install it on a compatible Android device. Android may ask you to allow installation from the app used to open the file.
+
+You can also start a build manually from **Actions → Build Android APK → Run workflow**.
+
+**Build notes:** These are unsigned debug builds intended for private testing. Workflow artifacts expire after 14 days. They are not production-signed Play Store releases. Do not treat a build as verified until it has been installed and tested on a device.
+
+## Configuration and privacy
+
+Optional integrations may use:
+- Steam profile information
+- Steam Web API credentials
+- SteamGridDB artwork credentials
+- Store region preferences
+
+Keep API keys, passwords, access tokens, signing keys, and personal account information out of commits, screenshots, issue reports, and shared logs. Review profile privacy settings before enabling any connected feature.
 
 ## Development
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for contribution guidelines, [docs/ROADMAP.md](docs/ROADMAP.md) for planned work, and [docs/CHANGELOG.md](docs/CHANGELOG.md) for project changes.
+- [Architecture and application structure](docs/ARCHITECTURE.md)
+- [Changelog and development history](docs/CHANGELOG.md)
+- [Development roadmap](docs/ROADMAP.md)
+- [Release preparation](docs/RELEASING.md)
+- [Contribution guidelines](CONTRIBUTING.md)
+- [Security policy](SECURITY.md)
 
 ## License
 
-This project is licensed under the MIT License. See [LICENSE](LICENSE).
+This project is distributed under the MIT License. See [LICENSE](LICENSE).
 
-## Disclaimer
+---
 
-Steam is a trademark of Valve Corporation. Steam Library is an independent project and is not affiliated with, endorsed by, or sponsored by Valve Corporation.
+*Steam is a trademark of Valve Corporation. Steam Library is an independent, unofficial project.*
