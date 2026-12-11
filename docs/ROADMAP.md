@@ -1,26 +1,40 @@
 # Development Roadmap
 
-This roadmap describes possible next steps for Steam Library. Priorities may change as the project develops.
+This roadmap tracks planned work for Steam Library. Priorities may change as the project is tested.
 
-## Current focus
-- [x] Refresh the main application source with the latest supplied build.
-- [x] Update project documentation to match the current application.
-- [ ] Verify the latest APK on the target Android device.
-- [ ] Record the app version and build details for the next release.
+## Current priority — stability
 
-## Planned improvements
-- [ ] Add a repeatable HTML and JavaScript validation check.
-- [ ] Test library backup and restore with larger collections.
-- [ ] Review Steam profile sync behavior for public and private profiles.
-- [ ] Improve error messages for unavailable Steam and artwork services.
-- [ ] Document required permissions, supported Android versions, and known limitations.
-- [ ] Prepare a versioned APK release with installation notes and checksums.
+- [x] Restore the December 11 baseline application source.
+- [x] Preserve the earlier split CSS and JavaScript source files.
+- [x] Retain the private Android APK build workflow and repository documentation.
+- [ ] Confirm the restored APK installs and opens on a physical Android device.
+- [ ] Test the primary library and launcher flows on Android.
+- [ ] Record known issues and reproduce each reported bug before changing the interface.
 
-## Release checklist
-- [ ] Confirm the source and APK correspond to the same build.
-- [ ] Test installation and launch on a clean device or emulator.
-- [ ] Verify core library, profile, artwork, wishlist, and backup flows.
-- [ ] Update the changelog and version information.
-- [ ] Attach the APK to a GitHub Release.
+## Launcher and library
 
-Items are not considered complete until they have been implemented and tested.
+- [ ] Verify add, edit, remove, search, sort, favorites, and collection workflows.
+- [ ] Verify Android app handoff for configured package names.
+- [ ] Improve handling for apps that are not installed or cannot be opened.
+- [ ] Test custom artwork selection, display, and persistence.
+- [ ] Test library backup and restore with small and large collections.
+
+## Steam-connected features
+
+- [ ] Verify profile lookup behavior with public and private profiles.
+- [ ] Document required API credentials and service limitations.
+- [ ] Test Store, DLC, Community Hub, and wishlist links.
+- [ ] Improve offline and API-error messaging.
+
+## Quality and release readiness
+
+- [ ] Add automated HTML and JavaScript validation.
+- [ ] Test common Android screen sizes and orientations.
+- [ ] Verify loading, scrolling, touch input, and app resume behavior.
+- [ ] Confirm the APK corresponds to the exact source commit.
+- [ ] Add version information and a reproducible release checklist.
+- [ ] Prepare a signed release only when secure signing is configured.
+
+## Release gate
+
+A feature is not considered complete until it has been implemented, tested on a target device, and documented. A successful CI build confirms compilation and packaging only; it does not prove that every app feature works correctly.
