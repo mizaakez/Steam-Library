@@ -100,6 +100,12 @@ Optional integrations may use:
 
 Keep API keys, passwords, access tokens, signing keys, and personal account information out of commits, screenshots, issue reports, and shared logs. Review profile privacy settings before enabling any connected feature.
 
+## Development approach and AI disclosure
+
+Steam Library is an **AI-assisted, vibe-coded project**. AI tools have been used to help with implementation, code generation, debugging, documentation, and interface iteration. The project is guided and reviewed by its maintainer, who makes the product decisions and tests changes.
+
+As with any AI-assisted software, generated code can contain mistakes or incomplete behavior. Features should be tested on a real device before being treated as stable. Contributions, corrections, and practical bug reports are welcome.
+
 ## Development
 
 - [Architecture and application structure](docs/ARCHITECTURE.md)
