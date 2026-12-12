@@ -2,16 +2,15 @@
 
 This file records source, packaging, documentation, and release changes. A published pre-release is a test distribution, not a claim that all features have been verified.
 
-## 2026-12-12 — uploaded Android test build
+## 2026-12-12 — v0.1.1 Early Access
 
-- Replaced the active root `index.html` with the updated source uploaded by the maintainer.
-- Preserved the uploaded Android package and organized it under `releases/Steam-Library-2026.12.12.apk`.
-- Added automated GitHub pre-release publishing for versioned APK files in `releases/`.
-- Added the date-based build identifier `build-2026.12.12` because the uploaded HTML source does not declare a clear semantic app version.
-- Updated the README, architecture notes, release instructions, and roadmap to match the new distribution flow.
-- Kept the release marked as a pre-release until installation and device testing are completed.
+- Included the latest maintainer-uploaded Android APK as `releases/Steam-Library-v0.1.1.apk`.
+- Paired the package with the updated root-level `index.html` from the same source revision.
+- Updated the release workflow to publish semantic version tags and public Early Access pre-releases.
+- Kept the release marked as a pre-release pending physical-device installation and feature checks.
+- Retained the earlier `v0.1.0` and date-based test build as historical releases.
 
-**Verification note:** The uploaded APK is attached as supplied. It has not been independently installed or tested on a physical Android device in this workflow.
+**Verification note:** The Android packaging workflow passed for the matching source revision. The attached maintainer-uploaded APK has not been independently installed or tested on a physical Android device in this workflow.
 
 ## Previous project maintenance — December 11, 2026
 
@@ -29,4 +28,4 @@ This file records source, packaging, documentation, and release changes. A publi
 
 ## Versioning
 
-The December 12 build uses a date-based identifier because no explicit semantic version was found in the uploaded HTML source. Future releases should use the version declared by the app once that metadata is present. Device verification must be recorded separately from successful release publication.
+The project uses semantic version tags for Early Access releases. The initial `v0.1.0` release remains available as the previous build; `v0.1.1` contains the newer maintainer-uploaded package. Device verification must be recorded separately from successful release publication.

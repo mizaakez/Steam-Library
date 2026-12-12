@@ -4,7 +4,7 @@
 
 Steam Library is an independent project for organizing a personal game collection in a familiar desktop-style interface, managing game artwork, connecting available Steam information, and launching supported Android apps.
 
-> **Project status:** Private development. The repository is not published as a public website, and debug APKs are for testing only.
+> **Project status:** Public Early Access. The repository and GitHub release downloads are public. This is an early software release and should be treated as a work in progress.
 
 ## Project at a glance
 
@@ -12,7 +12,7 @@ Steam Library is an independent project for organizing a personal game collectio
 - **Application entry point:** [index.html](index.html)
 - **Android packaging:** Capacitor and GitHub Actions
 - **Data storage:** Local device storage, with backup and restore options in the app
-- **Distribution:** Private, versioned GitHub pre-releases for Android testing
+- **Distribution:** Public, versioned GitHub Early Access pre-releases
 
 ## Features
 
@@ -61,7 +61,8 @@ Steam-Library/
 │   ├── ROADMAP.md
 │   └── RELEASING.md
 ├── releases/
-│   └── Steam-Library-2026.12.12.apk  # Current test-build staging asset
+│   ├── Steam-Library-v0.1.1.apk      # Current Early Access package
+│   └── Steam-Library-2026.12.12.apk  # Earlier automated test build
 ├── index.html              # Current self-contained application
 ├── README.md
 ├── CONTRIBUTING.md
@@ -72,23 +73,26 @@ Steam-Library/
 
 The current application is self-contained in `index.html`. The files under `assets/` are retained from an earlier split-file version for project history and reference; they are not loaded by the current entry point.
 
-## Current Android test build
+## Current Early Access release
 
-The latest uploaded source and APK are tracked as the **2026.12.12 test build**.
+The latest maintainer-uploaded Android package and its matching updated `index.html` source are published as **v0.1.1 — Early Access**.
 
-- [Open the Steam Library 2026.12.12 GitHub pre-release](../../releases/tag/build-2026.12.12)
-- Download **Steam-Library-2026.12.12.apk** from the release assets.
+- [Download Steam Library v0.1.1 — Early Access](https://github.com/mizaakez/Steam-Library/releases/tag/v0.1.1)
+- APK asset: `Steam-Library-v0.1.1.apk`
+- Source: the root-level `index.html` at the tagged release commit.
 
-The APK and updated `index.html` were uploaded together on December 12, 2026. The release is marked as a pre-release for testing. It has not been independently installed or verified on a physical Android device in this workflow, so treat it as a test build rather than a confirmed stable release.
+The Android packaging workflow completed successfully for this source revision. The attached APK has not been independently installed or verified on a physical Android device in this workflow, so the release remains marked as a pre-release. A successful CI build confirms packaging, not that every feature works correctly.
 
-The APK is kept in `releases/` as the source asset used by the release-publishing workflow. The **Build Android APK** workflow remains available for a fresh CI build from the current `index.html`:
+The older `v0.1.0` and date-based `build-2026.12.12` releases are retained as previous builds. Use v0.1.1 for the current Early Access package.
+
+The **Build Android APK** workflow remains available for a fresh CI build from the current `index.html`:
 
 1. Open the repository's [Actions page](../../actions).
 2. Select **Build Android APK** and choose **Run workflow**.
 3. Download the `steam-library-debug-apk` artifact from the completed run.
 4. Extract the APK and test it on a compatible Android device.
 
-CI workflow artifacts expire after 14 days. GitHub Release assets remain attached to their release. A successful build confirms packaging, not that every app feature works correctly.
+CI workflow artifacts expire after 14 days. GitHub Release assets remain attached to their release.
 
 ## Configuration and privacy
 

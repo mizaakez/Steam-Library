@@ -1,4 +1,4 @@
-name: Publish Android Test Release
+name: Publish Steam Library Early Access Release
 
 on:
   workflow_dispatch:
@@ -6,7 +6,7 @@ on:
     branches:
       - main
     paths:
-      - "releases/**"
+      - "releases/Steam-Library-v*.apk"
 
 permissions:
   contents: write
@@ -17,51 +17,55 @@ concurrency:
 
 jobs:
   publish:
-    name: Publish APK pre-release
+    name: Publish Early Access APK
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Identify latest uploaded APK
+      - name: Identify latest versioned APK
         id: release
         shell: bash
         run: |
           set -euo pipefail
-          APK_PATH="$(find releases -maxdepth 1 -type f -name 'Steam-Library-*.apk' | sort | tail -n 1)"
+          APK_PATH="$(find releases -maxdepth 1 -type f -name 'Steam-Library-v*.apk' | sort -V | tail -n 1)"
           if [[ -z "$APK_PATH" ]]; then
-            echo "No Steam-Library APK was found under releases/."
+            echo "No versioned Steam-Library APK was found under releases/."
             exit 1
           fi
 
           APK_NAME="${APK_PATH##*/}"
-          if [[ ! "$APK_NAME" =~ ^Steam-Library-([A-Za-z0-9._-]+)\.apk$ ]]; then
-            echo "Use the filename format Steam-Library-VERSION.apk."
+          if [[ ! "$APK_NAME" =~ ^Steam-Library-(v[0-9]+\.[0-9]+\.[0-9]+)\.apk$ ]]; then
+            echo "Use the filename format Steam-Library-vMAJOR.MINOR.PATCH.apk."
             exit 1
           fi
 
           VERSION="${BASH_REMATCH[1]}"
           echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
-          echo "tag=build-$VERSION" >> "$GITHUB_OUTPUT"
 
-      - name: Publish GitHub pre-release
+      - name: Publish GitHub Early Access pre-release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ steps.release.outputs.tag }}
-          name: Steam Library ${{ steps.release.outputs.version }} build
+          tag_name: ${{ steps.release.outputs.version }}
+          target_commitish: main
+          name: Steam Library ${{ steps.release.outputs.version }} — Early Access
           prerelease: true
           make_latest: false
           generate_release_notes: false
           fail_on_unmatched_files: true
           files: ${{ steps.release.outputs.apk_path }}
           body: |
-            ## Steam Library test build
+            ## Steam Library ${{ steps.release.outputs.version }} — Early Access
 
-            This is a private-development test build of the independent Steam-inspired Android library and launcher.
+            An early public release of the independent Steam-inspired Android game library and launcher.
 
-            - APK: attached to this release.
-            - Source: the root-level index.html in the tagged repository source.
-            - Status: pre-release; device verification is still required.
+            ### Included
+            - The Android APK attached to this release.
+            - The matching root-level `index.html` source at this release tag.
 
-            This is not the official Steam client and does not run Windows PC games.
+            ### Important notes
+            - This is an Early Access pre-release and may contain bugs or incomplete features.
+            - Physical-device installation and feature testing are still required.
+            - This is not the official Steam client and does not run Windows PC games.
+            - Steam is a trademark of Valve Corporation. This independent project is not affiliated with or endorsed by Valve.
