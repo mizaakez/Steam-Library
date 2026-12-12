@@ -7,7 +7,7 @@ This roadmap tracks planned work for Steam Library. Priorities may change as the
 - [x] Restore the December 11 baseline application source.
 - [x] Preserve the earlier split CSS and JavaScript source files.
 - [x] Retain the private Android APK build workflow and repository documentation.
-- [ ] Confirm the restored APK installs and opens on a physical Android device.
+- [ ] Confirm the 2026.12.12 APK installs and opens on a physical Android device.
 - [ ] Test the primary library and launcher flows on Android.
 - [ ] Record known issues and reproduce each reported bug before changing the interface.
 
@@ -32,7 +32,9 @@ This roadmap tracks planned work for Steam Library. Priorities may change as the
 - [ ] Test common Android screen sizes and orientations.
 - [ ] Verify loading, scrolling, touch input, and app resume behavior.
 - [ ] Confirm the APK corresponds to the exact source commit.
-- [ ] Add version information and a reproducible release checklist.
+- [x] Add automated publishing for date-named APK pre-releases.
+- [x] Document a date-based build identifier when app version metadata is absent.
+- [ ] Add explicit in-app version metadata and a reproducible release checklist.
 - [ ] Prepare a signed release only when secure signing is configured.
 
 ## Release gate

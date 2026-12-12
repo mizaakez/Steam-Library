@@ -29,3 +29,10 @@ Steam profile, Store, and artwork information may depend on external network ser
 ## Product boundaries
 
 Steam Library is an unofficial library interface and Android launcher. It is not the Steam desktop client, does not run Windows executables, and does not grant access to Steam accounts or games beyond the integrations explicitly configured by the user.
+
+
+## Versioned Android releases
+
+APK files added to `releases/` using the `Steam-Library-YYYY.MM.DD.apk` naming format are published by `.github/workflows/publish-release.yml`. The workflow creates a date-based tag (`build-YYYY.MM.DD`) and a GitHub pre-release, then attaches the APK as a release asset.
+
+The APK remains in the repository as the workflow's source asset. Release publication does not certify that the APK and HTML source were rebuilt together or that the package has passed physical-device testing. Those checks remain part of the release validation process.

@@ -1,27 +1,34 @@
 # Preparing a GitHub Release
 
-Use GitHub Releases for Android APK distribution. Keep generated APKs out of the source tree.
+The repository remains private. APK distribution uses GitHub Releases, and unverified builds are published as pre-releases.
 
-## Before publishing
-1. Confirm the APK is the build you intend to distribute.
-2. Install it on a test device and verify that it launches.
-3. Check the app's version information and use that exact version for the tag.
-4. Update docs/CHANGELOG.md with the changes included in the build.
+## Prepare the source and package
 
-## Create the release
-1. Open the repository on GitHub.
-2. Open **Releases** and choose **Draft a new release**.
-3. Create a tag that matches the app version, for example vX.Y.Z.
-4. Use a clear title such as **Steam Library X.Y.Z**.
-5. Add a short summary of the changes and any known limitations.
-6. Attach the matching APK file to the release upload area.
-7. If the build is for testing, mark the release as a pre-release.
-8. Publish the release when the build is ready for its intended audience.
+1. Update the active root-level `index.html`.
+2. Confirm the APK is the package intended to accompany that source.
+3. Prefer an app-declared version when the app exposes one. Until then, use a date-based name.
+4. Use the exact filename format `Steam-Library-YYYY.MM.DD.apk`.
+5. Add the APK under `releases/` and commit the source and APK together on `main`.
+6. Update `docs/CHANGELOG.md` with factual changes only.
 
-## After publishing
-- Verify the APK appears in the release assets.
-- Test the download link from the release page.
-- Confirm the README installation instructions point to the Releases page.
-- Keep the source and APK version numbers aligned.
+## Automatic publishing
 
-Do not upload keystores, signing passwords, API keys, or private user data.
+When an APK is added or updated under `releases/`, `.github/workflows/publish-release.yml`:
+
+- reads the date or version from the APK filename;
+- creates a tag in the format `build-YYYY.MM.DD`;
+- creates a GitHub pre-release;
+- attaches the APK as a release asset.
+
+For example, `releases/Steam-Library-2026.12.12.apk` becomes the `build-2026.12.12` pre-release. The repository copy is retained as the workflow's source asset.
+
+## Verify before promoting
+
+1. Open the repository's **Actions** tab and confirm **Publish Android Test Release** completed successfully.
+2. Open the generated release and confirm the expected APK is attached.
+3. Download and install the APK on a compatible Android device.
+4. Test startup, navigation, library management, and Android app handoff.
+5. Record known issues in the changelog.
+6. Keep the release marked as a pre-release until those checks are complete. Promote it to a regular release only after validation.
+
+Do not upload keystores, signing passwords, API keys, access tokens, or private user data. Never change the repository visibility as part of publishing.

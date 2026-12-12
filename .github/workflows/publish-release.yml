@@ -1,0 +1,66 @@
+name: Publish Android Test Release
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "releases/*.apk"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: steam-library-release
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    name: Publish APK pre-release
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Identify uploaded APK
+        id: release
+        shell: bash
+        run: |
+          set -euo pipefail
+          APK_PATH="$(git diff-tree --no-commit-id --name-only -r "$GITHUB_SHA" -- 'releases/*.apk' | head -n 1)"
+          if [[ -z "$APK_PATH" ]]; then
+            echo "No APK found in the release folder changes."
+            exit 1
+          fi
+
+          APK_NAME="${APK_PATH##*/}"
+          if [[ ! "$APK_NAME" =~ ^Steam-Library-([A-Za-z0-9._-]+)\.apk$ ]]; then
+            echo "Use the filename format Steam-Library-VERSION.apk."
+            exit 1
+          fi
+
+          VERSION="${BASH_REMATCH[1]}"
+          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "tag=build-$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Publish GitHub pre-release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ steps.release.outputs.tag }}
+          name: Steam Library ${{ steps.release.outputs.version }} build
+          prerelease: true
+          make_latest: false
+          generate_release_notes: false
+          fail_on_unmatched_files: true
+          files: ${{ steps.release.outputs.apk_path }}
+          body: |
+            ## Steam Library test build
+
+            This is a private-development test build of the independent Steam-inspired Android library and launcher.
+
+            - APK: attached to this release.
+            - Source: the root-level index.html in the tagged repository source.
+            - Status: pre-release; device verification is still required.
+
+            This is not the official Steam client and does not run Windows PC games.
