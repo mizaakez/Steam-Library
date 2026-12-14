@@ -1,128 +1,130 @@
 # Steam Library
 
-**A Steam-inspired game library and Android launcher.**
+<p align="center">
+  <strong>A Steam-inspired game library and Android launcher.</strong><br>
+  Organize your collection, personalize game artwork, and access supported Android games from one place.
+</p>
 
-Steam Library is an independent project for organizing a personal game collection in a familiar desktop-style interface, managing game artwork, connecting available Steam information, and launching supported Android apps.
+<p align="center">
+  <a href="https://github.com/mizaakez/Steam-Library/actions/workflows/android-apk.yml"><img src="https://github.com/mizaakez/Steam-Library/actions/workflows/android-apk.yml/badge.svg" alt="Android build"></a>
+  <a href="https://github.com/mizaakez/Steam-Library/releases"><img src="https://img.shields.io/github/v/release/mizaakez/Steam-Library?include_prereleases&label=latest%20pre-release" alt="Latest pre-release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
+  <img src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white" alt="Android">
+  <img src="https://img.shields.io/badge/status-Early%20Access-orange" alt="Early Access">
+</p>
 
-> **Project status:** Public Early Access. The repository and GitHub release downloads are public. This is an early software release and should be treated as a work in progress.
+> Steam Library is an independent project. It is not the official Steam client and is not affiliated with or endorsed by Valve Corporation.
 
-## Project at a glance
+## Overview
 
-- **Platform:** Android, with a responsive desktop-style interface
-- **Application entry point:** [index.html](index.html)
-- **Android packaging:** Capacitor and GitHub Actions
-- **Data storage:** Local device storage, with backup and restore options in the app
-- **Distribution:** Public, versioned GitHub Early Access pre-releases
+Steam Library brings a familiar, desktop-inspired library experience to Android. It is designed to help you keep a personal game collection organized, customize its appearance, explore supported Steam information, and launch compatible Android apps.
+
+The project is in **Early Access**. Features and integrations may change as the application is tested and improved.
 
 ## Features
 
-### Game library
-- Add, edit, and remove entries in a personal library.
-- Organize games into collections and favorites.
-- Search, filter, sort, and browse the collection.
-- Customize game covers, icons, banners, and other artwork.
-- View game details and recent activity.
+| Area | Capabilities |
+| --- | --- |
+| **Game library** | Add, edit, remove, search, sort, and filter personal game entries. |
+| **Organization** | Create collections, manage favorites, and hide games from the main library view. |
+| **Artwork** | Customize covers, icons, banners, and other game imagery. |
+| **Steam information** | Look up App IDs and access supported profile, Store, DLC, wishlist, and Community information. |
+| **Android launcher** | Configure supported Android app package names and hand off launch requests to installed apps. |
+| **Personalization** | Use library display options, notes, and available interface settings. |
+| **Data management** | Use the in-app backup and restore options to manage library data. |
 
-### Launcher experience
-- Use a desktop-inspired Steam-style layout on Android.
-- Configure supported Android app package names for launch handoff.
-- Browse a personal game collection in a unified interface.
-- Use an expanded Big Picture-style view where available.
+Some features require an internet connection, a public Steam profile, valid API credentials, or a compatible installed Android app.
 
-### Steam-connected information
-- Configure a Steam profile and view information available through the connected profile.
-- Look up Steam App IDs and open related Store pages, DLC information, and Community Hubs.
-- Browse wishlist-related information where supported.
-- Configure optional Steam and artwork service credentials in the app.
+## Getting started
 
-Availability depends on network access, profile privacy, valid credentials, and the capabilities of the connected services.
+### Install the Android app
 
-## Important scope and limitations
+1. Open the [GitHub Releases](https://github.com/mizaakez/Steam-Library/releases) page.
+2. Download the APK attached to the latest published Early Access release.
+3. Install it on a compatible Android device.
+4. Open Steam Library and add games to your collection.
 
-Steam Library is **not the official Steam client** and is not a replacement for Steam. It does not install or run Windows PC games, bypass platform restrictions, or provide access to paid games. Game launching is limited to supported Android app handoff on the device. Steam-related information and external links require the relevant service to be available.
+The latest published package remains a pre-release. The APK attached to a release is paired with the source at that release's tag; the latest source on the main branch may contain changes that are not yet included in a published APK.
 
-The project is not affiliated with, endorsed by, or sponsored by Valve Corporation.
+### Add and launch games
 
-## Repository layout
+- Add a game using its name, Steam App ID, or supported Store link.
+- Organize entries with collections and favorites.
+- Customize artwork to suit your library.
+- To launch an Android game, configure its package name and ensure the app is installed on the device.
 
-```text
-Steam-Library/
-├── .github/
-│   ├── ISSUE_TEMPLATE/
-│   └── workflows/
-│       ├── android-apk.yml
-│       └── publish-release.yml
-├── assets/
-│   ├── css/style.css       # Preserved earlier split stylesheet
-│   └── js/app.js           # Preserved earlier split application script
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── CHANGELOG.md
-│   ├── ROADMAP.md
-│   └── RELEASING.md
-├── releases/
-│   ├── Steam-Library-v0.1.1.apk      # Current Early Access package
-│   └── Steam-Library-2026.12.12.apk  # Earlier automated test build
-├── index.html              # Current self-contained application
-├── README.md
-├── CONTRIBUTING.md
-├── SECURITY.md
-├── LICENSE
-└── .gitignore
-```
+Steam Library does not install games. Launching is limited to supported Android app handoff.
 
-The current application is self-contained in `index.html`. The files under `assets/` are retained from an earlier split-file version for project history and reference; they are not loaded by the current entry point.
+## Build from source
 
-## Current Early Access release
+The repository includes a GitHub Actions workflow for creating a debug APK from the current application source.
 
-The latest maintainer-uploaded Android package and its matching updated `index.html` source are published as **v0.1.1 — Early Access**.
+1. Open the repository's [Actions](https://github.com/mizaakez/Steam-Library/actions) page.
+2. Select **Build Android APK**.
+3. Choose **Run workflow**.
+4. After the run completes, download the **steam-library-debug-apk** artifact.
 
-- [Download Steam Library v0.1.1 — Early Access](https://github.com/mizaakez/Steam-Library/releases/tag/v0.1.1)
-- APK asset: `Steam-Library-v0.1.1.apk`
-- Source: the root-level `index.html` at the tagged release commit.
+The workflow packages the root-level index.html file with Capacitor. It produces a debug build for testing, not a signed production release. Workflow artifacts are retained for a limited period; published release assets remain available through GitHub Releases.
 
-The Android packaging workflow completed successfully for this source revision. The attached APK has not been independently installed or verified on a physical Android device in this workflow, so the release remains marked as a pre-release. A successful CI build confirms packaging, not that every feature works correctly.
+## Project structure
 
-The older `v0.1.0` and date-based `build-2026.12.12` releases are retained as previous builds. Use v0.1.1 for the current Early Access package.
+| Path | Purpose |
+| --- | --- |
+| index.html | Current self-contained application entry point. |
+| assets/css/style.css | Preserved stylesheet from an earlier split-file revision. |
+| assets/js/app.js | Preserved application script from an earlier split-file revision. |
+| docs/ | Architecture, changelog, roadmap, and release documentation. |
+| releases/ | Versioned Android APK files used for public releases. |
+| .github/workflows/ | Automated Android build and release workflows. |
+| .github/ISSUE_TEMPLATE/ | Structured bug report and feature request forms. |
 
-The **Build Android APK** workflow remains available for a fresh CI build from the current `index.html`:
+The files under assets are retained for historical reference. The current application entry point does not load them.
 
-1. Open the repository's [Actions page](../../actions).
-2. Select **Build Android APK** and choose **Run workflow**.
-3. Download the `steam-library-debug-apk` artifact from the completed run.
-4. Extract the APK and test it on a compatible Android device.
+## Technology
 
-CI workflow artifacts expire after 14 days. GitHub Release assets remain attached to their release.
+- HTML, CSS, and JavaScript for the application interface.
+- Capacitor 7 for Android packaging.
+- Android WebView for the packaged application runtime.
+- GitHub Actions for repeatable debug builds and release publishing.
+- Local device storage for personal library data.
+- Optional Steam and artwork service integrations.
 
-## Configuration and privacy
+## Project status and limitations
 
-Optional integrations may use:
-- Steam profile information
-- Steam Web API credentials
-- SteamGridDB artwork credentials
-- Store region preferences
+Steam Library is an **Early Access** project. Some functions may be incomplete, dependent on external services, or unverified on specific devices.
 
-Keep API keys, passwords, access tokens, signing keys, and personal account information out of commits, screenshots, issue reports, and shared logs. Review profile privacy settings before enabling any connected feature.
+Steam Library:
+- Does not replace the official Steam client.
+- Does not install or run Windows PC games.
+- Does not bypass purchases, platform restrictions, or account requirements.
+- Does not provide access to games beyond the integrations and launch options explicitly supported by the application.
+- Can only hand off Android launch requests to compatible apps installed on the device.
 
-## Development approach and AI disclosure
+Steam is a trademark of Valve Corporation. All other trademarks and game artwork belong to their respective owners.
 
-Steam Library is an **AI-assisted, vibe-coded project**. AI tools have been used to help with implementation, code generation, debugging, documentation, and interface iteration. The project is guided and reviewed by its maintainer, who makes the product decisions and tests changes.
+## Privacy and configuration
 
-As with any AI-assisted software, generated code can contain mistakes or incomplete behavior. Features should be tested on a real device before being treated as stable. Contributions, corrections, and practical bug reports are welcome.
+Optional integrations may use Steam profile information, Steam Web API credentials, SteamGridDB artwork credentials, and Store region preferences.
 
-## Development
+Keep API keys, passwords, access tokens, signing credentials, and personal account information out of commits, screenshots, issue reports, and shared logs. Review profile privacy settings before enabling connected features. See the [Security Policy](SECURITY.md) before reporting a security concern.
 
-- [Architecture and application structure](docs/ARCHITECTURE.md)
-- [Changelog and development history](docs/CHANGELOG.md)
+## Development and AI disclosure
+
+AI tools may be used to assist with implementation, documentation, debugging, and interface iteration. Product decisions, project direction, and release decisions remain with the maintainer. AI-generated changes can contain errors or incomplete behavior, so features should be reviewed and tested before being treated as stable.
+
+## Documentation
+
+- [Architecture](docs/ARCHITECTURE.md)
+- [Changelog](docs/CHANGELOG.md)
 - [Development roadmap](docs/ROADMAP.md)
 - [Release preparation](docs/RELEASING.md)
 - [Contribution guidelines](CONTRIBUTING.md)
 - [Security policy](SECURITY.md)
 
+## Contributing
+
+Bug reports, practical suggestions, and focused contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
+
 ## License
 
-This project is distributed under the MIT License. See [LICENSE](LICENSE).
-
----
-
-*Steam is a trademark of Valve Corporation. Steam Library is an independent, unofficial project.*
+Steam Library is distributed under the MIT License. See [LICENSE](LICENSE) for details.

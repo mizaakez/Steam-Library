@@ -1,42 +1,43 @@
 # Development Roadmap
 
-This roadmap tracks planned work for Steam Library. Priorities may change as the project is tested.
+This roadmap describes planned work for Steam Library. Priorities may change as the application is tested and the project evolves.
 
-## Current priority — stability
+## Completed maintenance
 
-- [x] Restore the December 11 baseline application source.
-- [x] Preserve the earlier split CSS and JavaScript source files.
-- [x] Retain the private Android APK build workflow and repository documentation.
-- [ ] Confirm the 2026.12.12 APK installs and opens on a physical Android device.
-- [ ] Test the primary library and launcher flows on Android.
-- [ ] Record known issues and reproduce each reported bug before changing the interface.
+- [x] Restore and maintain a self-contained application entry point.
+- [x] Preserve the earlier split CSS and JavaScript files for reference.
+- [x] Add an automated Capacitor-based Android debug build.
+- [x] Add semantic-version publishing for public Early Access APKs.
+- [x] Synchronize the main application source with the latest supplied WebView asset.
+- [x] Improve application metadata, browser zoom support, keyboard focus visibility, and reduced-motion behavior.
+- [x] Standardize repository documentation and issue templates.
+- [x] Exclude common Android signing files and local credentials from version control.
 
-## Launcher and library
+## Stability and compatibility
 
+- [ ] Confirm the current main-branch source builds successfully in GitHub Actions.
+- [ ] Install and test the resulting APK on a physical Android device.
 - [ ] Verify add, edit, remove, search, sort, favorites, and collection workflows.
-- [ ] Verify Android app handoff for configured package names.
-- [ ] Improve handling for apps that are not installed or cannot be opened.
-- [ ] Test custom artwork selection, display, and persistence.
-- [ ] Test library backup and restore with small and large collections.
+- [ ] Test Android app handoff for configured package names.
+- [ ] Test artwork selection and persistence.
+- [ ] Test backup and restore with small and large libraries.
+- [ ] Test startup, navigation, scrolling, touch input, and app resume behavior across common screen sizes.
 
 ## Steam-connected features
 
-- [ ] Verify profile lookup behavior with public and private profiles.
-- [ ] Document required API credentials and service limitations.
-- [ ] Test Store, DLC, Community Hub, and wishlist links.
-- [ ] Improve offline and API-error messaging.
+- [ ] Verify profile lookup behavior for public and private profiles.
+- [ ] Document optional API credentials and external service limitations in the application.
+- [ ] Test Store, DLC, Community Hub, and wishlist information.
+- [ ] Improve offline handling and external API error messages.
 
 ## Quality and release readiness
 
 - [ ] Add automated HTML and JavaScript validation.
-- [ ] Test common Android screen sizes and orientations.
-- [ ] Verify loading, scrolling, touch input, and app resume behavior.
-- [ ] Confirm the APK corresponds to the exact source commit.
-- [x] Add automated publishing for date-named APK pre-releases.
-- [x] Document a date-based build identifier when app version metadata is absent.
-- [ ] Add explicit in-app version metadata and a reproducible release checklist.
-- [ ] Prepare a signed release only when secure signing is configured.
+- [ ] Add repeatable browser-level checks for critical library flows.
+- [ ] Confirm every versioned APK corresponds to the exact source commit used for its release.
+- [ ] Record known issues and physical-device test results in the changelog.
+- [ ] Prepare signed distribution only when signing credentials can be managed securely.
 
-## Release gate
+## Release criteria
 
-A feature is not considered complete until it has been implemented, tested on a target device, and documented. A successful CI build confirms compilation and packaging only; it does not prove that every app feature works correctly.
+A feature should not be described as complete until it has been implemented, tested in its target environment, and documented. A successful CI build confirms compilation and packaging only; it does not establish that all application features work correctly.

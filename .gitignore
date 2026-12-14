@@ -10,14 +10,27 @@ Thumbs.db
 *.log
 *.tmp
 
+# Local environment and credentials
+.env
+.env.*
+!.env.example
+keystore.properties
+key.properties
+
 # Android build output
 local.properties
 .gradle/
 build/
 app/build/
 
-# Signing credentials and generated packages
+# Signing credentials and private key material
 *.jks
 *.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+
+# Generated Android packages
 *.apk
 *.aab

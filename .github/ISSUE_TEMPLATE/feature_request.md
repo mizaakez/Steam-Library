@@ -1,19 +1,23 @@
 ---
-name: Feature Request
-about: Suggest a useful improvement for Steam Library
-title: "[FEATURE] "
+name: Feature request
+about: Suggest an improvement or new capability for Steam Library.
+title: "[Feature]: "
 labels: enhancement
 assignees: ""
 ---
 
 ## Problem or use case
-What would you like to improve, and why?
+
+What problem would this feature solve?
 
 ## Proposed solution
-Describe how you expect the feature to work.
+
+Describe the behavior or experience you would like to see.
 
 ## Alternatives considered
-Have you considered any other approaches?
+
+List any alternatives or workarounds you have considered.
 
 ## Additional context
-Add examples, references, or screenshots if they help explain the request.
+
+Add examples, references, or screenshots that help explain the request. Do not include private account information or credentials.

@@ -1,11 +1,21 @@
-# Android release assets
+# Android Release Assets
 
-Store public Early Access APKs here using semantic version filenames:
+This directory contains versioned Android APKs published through GitHub Releases.
 
-`Steam-Library-vMAJOR.MINOR.PATCH.apk`
+## Filename format
 
-For example:
+Use semantic versioning:
 
-`Steam-Library-v0.1.1.apk`
+Steam-Library-vMAJOR.MINOR.PATCH.apk
 
-A push of a versioned APK to this folder starts **Publish Steam Library Early Access Release**. The workflow selects the highest semantic version, creates the matching `vX.Y.Z` GitHub pre-release, and attaches the APK. Keep each APK paired with the corresponding root-level `index.html` source revision.
+Example: Steam-Library-v0.1.2.apk
+
+## Publishing behavior
+
+When a versioned APK is pushed to the main branch, the Publish Steam Library Early Access Release workflow selects the highest semantic version, creates the corresponding version tag, and attaches the APK to a public GitHub pre-release.
+
+Commit the APK and its matching root-level index.html source together. The release tag should identify the exact source revision used to produce the package.
+
+Older date-based builds may remain in this directory for historical reference, but they are not selected by the semantic-version publishing workflow.
+
+Do not place keystores, signing passwords, API keys, or other private credentials in this directory.

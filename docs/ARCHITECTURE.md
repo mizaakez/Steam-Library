@@ -1,38 +1,47 @@
 # Architecture
 
-## Current application
+## Application overview
 
-The current application entry point is the root-level `index.html`. It contains the HTML structure, styles, and application JavaScript in one self-contained file. The Android build workflow copies this file into the Capacitor web directory and packages it in an Android WebView.
+Steam Library is a self-contained web application packaged for Android. The current application source lives in the repository root at index.html and includes the page structure, styles, and application JavaScript.
 
-## Preserved earlier source
+The Android package presents the web application in a Capacitor-managed WebView. The project does not currently maintain a checked-in native Android project; the GitHub Actions workflow creates the Android project during each build.
 
-The `assets/css/style.css` and `assets/js/app.js` files are retained from an earlier split-file revision. They are kept for reference and recovery of earlier implementation details. The current `index.html` does not load these files, so edits to them do not change the current app.
+## Application entry point
 
-Do not delete or replace the preserved files without first confirming whether a future refactor will use them.
+The root-level index.html is the source used by the Android build workflow.
+
+The application provides a desktop-inspired library interface with responsive behavior, local game organization, optional service integrations, and Android app handoff for configured package names.
+
+The main entry point is intentionally self-contained. The assets/css/style.css and assets/js/app.js files are preserved from an earlier split-file revision. They are not loaded by the current entry point and should be treated as historical reference material unless a deliberate refactor updates the build process.
+
+## Runtime and data
+
+The application runs in the browser or in the Android WebView supplied by Capacitor. Personal library data is stored locally on the device, with backup and restore functionality exposed through the application.
+
+Some information is retrieved from external services. Availability can depend on network access, profile visibility, service response formats, region settings, and optional credentials configured by the user.
+
+Credentials must not be embedded in public source code or committed to the repository.
 
 ## Android packaging
 
-The workflow at `.github/workflows/android-apk.yml`:
+The Build Android APK workflow:
+
 1. Checks out the repository.
-2. Sets up Java and Node.js.
-3. Copies `index.html` into `www/index.html`.
-4. Installs Capacitor and creates the Android project.
-5. Builds a debug APK with Gradle.
-6. Uploads the APK as a GitHub Actions artifact.
+2. Configures Java and Node.js.
+3. Copies the root-level index.html into the Capacitor web directory.
+4. Installs Capacitor 7 and creates the Android project.
+5. Synchronizes the web assets.
+6. Builds a debug APK with Gradle.
+7. Uploads the APK as a GitHub Actions artifact.
 
-The workflow produces a test package. It does not create a signed production release.
+This workflow creates a test package. It does not sign a production release or prove that every feature works on a physical device.
 
-## External services
+## Release publishing
 
-Steam profile, Store, and artwork information may depend on external network services and credentials. The app should communicate unavailable services clearly and must not expose API credentials in source control.
+The Publish Steam Library Early Access Release workflow watches for versioned APK files named Steam-Library-vMAJOR.MINOR.PATCH.apk in the releases directory. It selects the highest semantic version, creates the matching version tag, and publishes a GitHub pre-release.
+
+The versioned APK and the root-level application source at the tagged commit form the release snapshot. Date-named historical packages are not selected by the current semantic-version publishing workflow.
 
 ## Product boundaries
 
-Steam Library is an unofficial library interface and Android launcher. It is not the Steam desktop client, does not run Windows executables, and does not grant access to Steam accounts or games beyond the integrations explicitly configured by the user.
-
-
-## Versioned Android releases
-
-APK files added to `releases/` using the `Steam-Library-YYYY.MM.DD.apk` naming format are published by `.github/workflows/publish-release.yml`. The workflow creates a date-based tag (`build-YYYY.MM.DD`) and a GitHub pre-release, then attaches the APK as a release asset.
-
-The APK remains in the repository as the workflow's source asset. Release publication does not certify that the APK and HTML source were rebuilt together or that the package has passed physical-device testing. Those checks remain part of the release validation process.
+Steam Library is an unofficial library interface and Android launcher. It is not the Steam desktop client, does not execute Windows games, and does not grant access to Steam accounts or games beyond the integrations explicitly configured by the user.
