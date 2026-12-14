@@ -1,58 +1,89 @@
-name: Restore Steam Library v0.1.1 Early Access status
+name: Publish Steam Library Stable Release
 
 on:
   push:
     branches:
       - main
     paths:
-      - ".github/workflows/publish-release.yml"
+      - "releases/Steam-Library-v*.apk"
 
 permissions:
   contents: write
 
 concurrency:
-  group: steam-library-release-status-recovery
+  group: steam-library-stable-release
   cancel-in-progress: false
 
 jobs:
-  restore:
-    name: Restore the existing v0.1.1 pre-release
+  publish:
+    name: Publish stable Android release
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - name: Check out source
         uses: actions/checkout@v4
 
-      - name: Verify the recovery target
+      - name: Select and validate the release APK
         id: release
         shell: bash
         run: |
           set -euo pipefail
-          APK_PATH="releases/Steam-Library-v0.1.1.apk"
-          test -f "$APK_PATH"
-          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
 
-      - name: Restore Early Access release metadata
+          APK_PATH="$(find releases -maxdepth 1 -type f -name 'Steam-Library-v*.apk' | sort -V | tail -n 1)"
+          if [[ -z "$APK_PATH" ]]; then
+            echo "No versioned Steam-Library APK was found in releases/."
+            exit 1
+          fi
+
+          APK_NAME="${APK_PATH##*/}"
+          if [[ ! "$APK_NAME" =~ ^Steam-Library-(v[0-9]+\.[0-9]+\.[0-9]+)\.apk$ ]]; then
+            echo "Invalid APK filename. Use Steam-Library-vMAJOR.MINOR.PATCH.apk."
+            exit 1
+          fi
+
+          VERSION="${BASH_REMATCH[1]}"
+          FIRST_STABLE="$(printf '%s\n' v1.0.0 "$VERSION" | sort -V | head -n 1)"
+          if [[ "$FIRST_STABLE" != "v1.0.0" ]]; then
+            echo "Stable releases must use version v1.0.0 or higher."
+            exit 1
+          fi
+
+          echo "apk_path=$APK_PATH" >> "$GITHUB_OUTPUT"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+
+      - name: Publish stable GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v0.1.1
+          tag_name: ${{ steps.release.outputs.version }}
           target_commitish: main
-          name: Steam Library v0.1.1 — Early Access
-          prerelease: true
-          make_latest: false
+          name: Steam Library ${{ steps.release.outputs.version }}
+          prerelease: false
+          make_latest: true
           generate_release_notes: false
           fail_on_unmatched_files: true
           files: ${{ steps.release.outputs.apk_path }}
           body: |
-            ## Steam Library v0.1.1 — Early Access
+            # Steam Library ${{ steps.release.outputs.version }}
 
-            An early public release of the independent Steam-inspired Android game library and launcher.
+            The stable release of Steam Library, an independent, Steam-inspired game library and Android launcher.
 
-            ### Included
-            - The Android APK attached to this release.
-            - The matching root-level `index.html` source at this release tag.
+            ## Highlights
+            - Organize a personal Android game collection.
+            - Customize game covers, icons, and banners.
+            - Browse supported Steam profile and Store information.
+            - Configure launch handoff for compatible Android apps.
+            - Manage local library data with the available backup and restore tools.
 
-            ### Important notes
-            - This is an Early Access pre-release and may contain bugs or incomplete features.
-            - Physical-device installation and feature testing are still required.
-            - This is not the official Steam client and does not run Windows PC games.
-            - Steam is a trademark of Valve Corporation. This independent project is not affiliated with or endorsed by Valve.
+            ## Installation
+            1. Download the APK attached to this release.
+            2. Install it on a compatible Android device.
+            3. Open Steam Library and add your games.
+
+            ## Compatibility and scope
+            Steam Library does not install or run Windows PC games. Android launch handoff requires the target app to be installed and compatible. Some connected information depends on external services, network access, profile visibility, or optional credentials.
+
+            ## Source
+            The root-level `index.html` in this release tag is the application source associated with this package.
+
+            ## Disclaimer
+            Steam is a trademark of Valve Corporation. Steam Library is an independent project and is not affiliated with, endorsed by, or sponsored by Valve Corporation.
