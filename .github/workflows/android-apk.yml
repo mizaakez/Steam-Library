@@ -46,7 +46,7 @@ jobs:
         run: |
           cat > capacitor.config.json <<'EOF'
           {
-            "appId": "com.brickly.launcher",
+            "appId": "com.mizaakez.steamlibrary",
             "appName": "Steam Library",
             "webDir": "www"
           }
@@ -54,9 +54,9 @@ jobs:
           npx cap add android
           npx cap sync android
           # Keep the generated Android project aligned with the standalone v1.0.0 package.
-          sed -i 's/com\.mizaakez\.steamlibrary/com.brickly.launcher/g' android/app/build.gradle
+          sed -i 's/com\.mizaakez\.steamlibrary/com.mizaakez.steamlibrary/g' android/app/build.gradle
           sed -i 's/versionName "1\.0"/versionName "1.0.0"/' android/app/build.gradle
-          grep -q 'applicationId "com.brickly.launcher"' android/app/build.gradle
+          grep -q 'applicationId "com.mizaakez.steamlibrary"' android/app/build.gradle
           grep -q 'versionName "1.0.0"' android/app/build.gradle
 
       - name: Build debug APK
