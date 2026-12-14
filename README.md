@@ -5,7 +5,7 @@
   <p>An independent, Steam-inspired game library and Android launcher.</p>
   <p>
     <a href="https://github.com/mizaakez/Steam-Library/actions/workflows/android-apk.yml"><img src="https://github.com/mizaakez/Steam-Library/actions/workflows/android-apk.yml/badge.svg" alt="Android build"></a>
-    <a href="https://img.shields.io/badge/release-v1.0.0%20preparation-blue"><img src="https://img.shields.io/badge/release-v1.0.0%20preparation-blue" alt="Version 1.0.0 preparation"></a>
+    <a href="https://github.com/mizaakez/Steam-Library/releases"><img src="https://img.shields.io/github/v/release/mizaakez/Steam-Library?label=latest%20stable" alt="Latest stable release"></a>
     <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green.svg" alt="MIT License"></a>
     <img src="https://img.shields.io/badge/platform-Android-3DDC84?logo=android&logoColor=white" alt="Android">
   </p>
@@ -116,5 +116,5 @@ Steam Library is distributed under the MIT License. See [LICENSE](LICENSE) for d
 ---
 
 <div align="center">
-  <sub>The Steam logo and Steam trademarks are the property of Valve Corporation. Their appearance here is for identification only and does not imply endorsement or affiliation.</sub>
+  <sub>Steam logo source: <a href="https://commons.wikimedia.org/wiki/File:Steam_icon_logo.svg">Wikimedia Commons</a>. Steam and its trademarks are the property of Valve Corporation. The logo is shown for identification only and does not imply endorsement or affiliation.</sub>
 </div>
