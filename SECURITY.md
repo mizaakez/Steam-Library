@@ -1,30 +1,8 @@
 # Security Policy
 
-The security of project users and their personal information is important. Please handle suspected vulnerabilities and exposed credentials responsibly.
+Please do not publish API keys, passwords, access tokens, signing keys, or personal account information in issues or pull requests.
 
-## Supported versions
+## Reporting a security concern
+For a suspected vulnerability, contact the repository owner privately through GitHub rather than posting exploit details in a public issue. Include the affected area, potential impact, and steps needed to reproduce the issue, while avoiding real credentials or personal data.
 
-Steam Library is an Early Access project. Security fixes are evaluated against the current source on the main branch. Older pre-release APKs may not contain the latest corrections.
-
-## Reporting a vulnerability
-
-Do not publish exploit details, personal data, API keys, access tokens, or account credentials in a public issue.
-
-Report suspected vulnerabilities privately to the repository maintainer through GitHub's available private contact or vulnerability-reporting options. Include:
-
-- The affected application version or source revision.
-- The component or feature involved.
-- A concise description of the potential impact.
-- Reproduction details that do not expose real user data or credentials.
-
-Please allow the maintainer an opportunity to review the report before making vulnerability details public.
-
-## Credential handling
-
-Never commit API keys, passwords, access tokens, private certificates, keystores, signing passwords, or personal account information. Local signing files and configuration should remain outside version control.
-
-If a credential is accidentally published, revoke or rotate it immediately and remove the exposed value from active configuration. Deleting a file in a later commit does not invalidate a credential that has already been exposed.
-
-## Responsible testing
-
-Only test accounts, devices, services, and systems that you own or are explicitly authorized to assess. Do not access another person's Steam account or attempt to bypass platform protections.
+Do not test security issues against accounts or systems you do not own or have permission to test.

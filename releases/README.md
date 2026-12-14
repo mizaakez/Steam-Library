@@ -1,21 +1,27 @@
 # Android Release Assets
 
-This directory contains versioned Android APKs published through GitHub Releases.
+This directory contains the versioned Android APK packages published through GitHub Releases.
 
 ## Filename format
 
 Use semantic versioning:
 
-Steam-Library-vMAJOR.MINOR.PATCH.apk
+`Steam-Library-vMAJOR.MINOR.PATCH.apk`
 
-Example: Steam-Library-v0.1.2.apk
+The first stable package is planned as:
+
+`Steam-Library-v1.0.0.apk`
 
 ## Publishing behavior
 
-When a versioned APK is pushed to the main branch, the Publish Steam Library Early Access Release workflow selects the highest semantic version, creates the corresponding version tag, and attaches the APK to a public GitHub pre-release.
+When a versioned APK is committed to the `main` branch, the **Publish Steam Library Stable Release** workflow:
 
-Commit the APK and its matching root-level index.html source together. The release tag should identify the exact source revision used to produce the package.
+1. Selects the highest semantic version in this directory.
+2. Creates the matching version tag.
+3. Publishes a standard GitHub Release.
+4. Marks the release as the latest stable version.
+5. Attaches the selected APK.
 
-Older date-based builds may remain in this directory for historical reference, but they are not selected by the semantic-version publishing workflow.
+Commit the APK and its matching root-level `index.html` source together. The release tag should identify the exact source revision used to produce the package.
 
-Do not place keystores, signing passwords, API keys, or other private credentials in this directory.
+Do not place keystores, PKCS#12 files, signing passwords, API keys, or other private credentials in this directory.

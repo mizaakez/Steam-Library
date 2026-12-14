@@ -1,36 +1,29 @@
 ---
-name: Bug report
-about: Report a reproducible problem with Steam Library.
-title: "[Bug]: "
+name: Bug Report
+about: Report a reproducible problem in Steam Library
+title: "[BUG] "
 labels: bug
 assignees: ""
 ---
 
 ## Summary
-
-Describe the issue and what you were trying to do.
+Describe the problem clearly.
 
 ## Steps to reproduce
-
-1.
-2.
-3.
+1. 
+2. 
+3. 
 
 ## Expected behavior
-
 What did you expect to happen?
 
 ## Actual behavior
-
 What happened instead?
 
 ## Environment
-
-- Steam Library version:
+- App version:
 - Android version:
-- Device model:
-- Network status (if relevant):
+- Device:
 
-## Supporting information
-
-Add screenshots, short recordings, or relevant logs when useful. Remove personal information, API keys, access tokens, and account credentials before submitting.
+## Additional context
+Add screenshots or relevant details. Remove private information, API keys, and account credentials before posting.
