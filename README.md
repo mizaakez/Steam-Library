@@ -2,7 +2,7 @@
   <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam logo" width="76">
   <h1>Steam Library</h1>
   <p><strong>Your game collection, organized in one place.</strong></p>
-  <p>An independent, Steam-inspired game library and Android launcher.</p>
+  <p>An Android library experience based on the original APK shared by Brickly on TikTok.</p>
   <p>
     <a href="https://github.com/mizaakez/Steam-Library/actions/workflows/android-apk.yml"><img src="https://github.com/mizaakez/Steam-Library/actions/workflows/android-apk.yml/badge.svg" alt="Android build"></a>
     <a href="https://github.com/mizaakez/Steam-Library/releases"><img src="https://img.shields.io/github/v/release/mizaakez/Steam-Library?label=latest%20stable" alt="Latest stable release"></a>
@@ -11,13 +11,22 @@
   </p>
 </div>
 
-> Steam Library is an independent project. It is not the official Steam client and is not affiliated with, endorsed by, or sponsored by Valve Corporation.
+> **Project notice:** Steam Library is an independently maintained modification based on an original APK shared by **Brickly on TikTok**. It is not an official Brickly release, the official Steam client, or a product affiliated with, endorsed by, or sponsored by Valve Corporation.
 
-## Overview
+## About the project
 
-Steam Library brings a familiar desktop-inspired library experience to Android. It helps you organize a personal game collection, customize artwork, explore supported Steam information, and launch compatible Android apps.
+Steam Library uses Brickly's original Android APK as its starting point. This repository is where the project is maintained, customized, documented, and prepared for distribution.
 
-The project is preparing its **first stable release, version 1.0.0**. The release will be published on GitHub once the versioned APK has been added and the release workflow has completed.
+The goal is to preserve the original app's foundation while developing a more polished and consistent experience through ongoing interface improvements, configuration changes, fixes, and project documentation.
+
+## Original source and credit
+
+- **Original APK source:** Brickly on TikTok
+- **Project name:** Steam Library
+- **Maintained version:** This repository's modified build
+- **Repository:** [mizaakez/Steam-Library](https://github.com/mizaakez/Steam-Library)
+
+Credit for the original APK belongs to Brickly. This repository does not claim authorship of the original application or of third-party assets and components included in it. Any modifications made for this project are maintained separately from the original release.
 
 ## Features
 
@@ -26,59 +35,43 @@ The project is preparing its **first stable release, version 1.0.0**. The releas
 | **Game library** | Add, edit, remove, search, sort, and filter entries in a personal collection. |
 | **Organization** | Group games into collections, manage favorites, and hide selected entries. |
 | **Artwork** | Customize game covers, icons, banners, and other artwork. |
-| **Steam information** | Look up App IDs and open supported profile, Store, DLC, wishlist, and Community pages. |
+| **Steam information** | Look up App IDs and open supported Steam profile, Store, DLC, wishlist, and Community pages. |
 | **Android launcher** | Configure package names and hand off launch requests to compatible installed apps. |
 | **Personalization** | Use available display options and customize the library experience. |
 | **Data management** | Use in-app backup and restore options to manage local library data. |
 
-Some integrations depend on network availability, profile visibility, valid credentials, or external service behavior.
+Some integrations depend on network availability, profile visibility, valid credentials, or external service behavior. Feature availability may vary between builds.
 
 ## Installation
 
-The first stable APK will be available from [GitHub Releases](https://github.com/mizaakez/Steam-Library/releases) after the v1.0.0 release is published.
+Published Android packages are distributed through [GitHub Releases](https://github.com/mizaakez/Steam-Library/releases).
 
 1. Open the Releases page.
-2. Download the APK attached to the stable release.
-3. Install it on a compatible Android device.
-4. Open Steam Library and add games to your collection.
+2. Select the version you want to install.
+3. Download the APK attached to that release.
+4. Install it on a compatible Android device.
+5. Open Steam Library and follow the in-app setup.
 
-## Build from source
+Check each release's notes for version-specific changes and known limitations.
 
-The repository includes a GitHub Actions workflow that packages the current application source into a debug APK.
+## Build and project files
 
-1. Open the repository's [Actions](https://github.com/mizaakez/Steam-Library/actions) page.
-2. Select **Build Android APK**.
-3. Choose **Run workflow**.
-4. After the workflow completes, download the **steam-library-debug-apk** artifact.
+This repository contains the files and workflows used to maintain the modified project. The Android APK distributed to users is published separately through GitHub Releases.
 
-The workflow uses the root-level `index.html` file and Capacitor 7. Its output is a debug build for testing; it is not a production release package.
-
-## Project structure
-
-| Path | Description |
-| --- | --- |
-| `index.html` | Current self-contained application entry point. |
-| `assets/css/style.css` | Preserved stylesheet from an earlier split-file revision. |
-| `assets/js/app.js` | Preserved application script from an earlier split-file revision. |
-| `docs/` | Architecture, changelog, roadmap, and release documentation. |
-| `releases/` | Versioned Android APK files used for GitHub Releases. |
-| `.github/workflows/` | Automated Android build and stable-release workflows. |
-| `.github/ISSUE_TEMPLATE/` | Structured bug report and feature request forms. |
-
-The files under `assets/` are retained for historical reference. The current application entry point does not load them.
+The repository's GitHub Actions workflow can package the available application source into a test APK. A workflow artifact is intended for testing and should not automatically be treated as an official or production release.
 
 ## Technology
 
-- HTML, CSS, and JavaScript
-- Capacitor 7 for Android packaging
-- Android WebView
-- GitHub Actions for automated builds and release publishing
+- Android application packaging
+- HTML, CSS, and JavaScript components where applicable
+- Capacitor-based Android build workflow
+- GitHub Actions for automated builds
 - Local device storage for personal library data
 - Optional Steam and artwork service integrations
 
 ## Scope and limitations
 
-Steam Library is an independent library interface and Android launcher. It is not a replacement for the official Steam client.
+Steam Library is an independent Android library interface and launcher based on the original APK credited above. It is not a replacement for the official Steam client.
 
 - It does not install or run Windows PC games.
 - It does not bypass purchases, platform restrictions, or account requirements.
@@ -94,7 +87,7 @@ Never commit API keys, passwords, access tokens, signing credentials, or private
 
 ## Development
 
-AI tools may be used to assist with implementation, documentation, debugging, and interface iteration. The maintainer remains responsible for project direction, product decisions, and release decisions. Generated code can contain mistakes and should be tested before it is treated as stable.
+This project may use AI-assisted tools for implementation, documentation, debugging, and interface iteration. All modifications should be reviewed and tested before being treated as stable.
 
 ## Documentation
 
@@ -111,10 +104,10 @@ Bug reports, focused suggestions, and practical contributions are welcome. Revie
 
 ## License
 
-Steam Library is distributed under the MIT License. See [LICENSE](LICENSE) for details.
+The repository's [MIT License](LICENSE) applies to the original work in this repository to the extent the maintainer has the rights to license it. It does not automatically relicense the original APK, third-party assets, trademarks, or components supplied by others. Their respective rights and terms continue to apply.
 
 ---
 
 <div align="center">
-  <sub>Steam logo source: <a href="https://commons.wikimedia.org/wiki/File:Steam_icon_logo.svg">Wikimedia Commons</a>. Steam and its trademarks are the property of Valve Corporation. The logo is shown for identification only and does not imply endorsement or affiliation.</sub>
+  <sub>Steam and its trademarks are the property of Valve Corporation. The Steam logo is shown for identification only and does not imply endorsement or affiliation. Original APK credit: Brickly on TikTok.</sub>
 </div>
