@@ -2,7 +2,7 @@
   <img src="https://upload.wikimedia.org/wikipedia/commons/8/83/Steam_icon_logo.svg" alt="Steam logo" width="76">
   <h1>Steam Library</h1>
   <p><strong>Your game collection, organized in one place.</strong></p>
-  <p>An Android library experience based on the original APK shared by Brickly on TikTok.</p>
+  <p>An Android library experience based on the original APK shared by @techguy019 on TikTok.</p>
   <p>
     <a href="https://github.com/mizaakez/Steam-Library/actions/workflows/android-apk.yml"><img src="https://github.com/mizaakez/Steam-Library/actions/workflows/android-apk.yml/badge.svg" alt="Android build"></a>
     <a href="https://github.com/mizaakez/Steam-Library/releases"><img src="https://img.shields.io/github/v/release/mizaakez/Steam-Library?label=latest%20stable" alt="Latest stable release"></a>
@@ -11,22 +11,22 @@
   </p>
 </div>
 
-> **Project notice:** Steam Library is an independently maintained modification based on an original APK shared by **Brickly on TikTok**. It is not an official Brickly release, the official Steam client, or a product affiliated with, endorsed by, or sponsored by Valve Corporation.
+> **Project notice:** Steam Library is an independently maintained modification based on an original APK shared by **@techguy019 on TikTok**. It is not an official @techguy019 release, the official Steam client, or a product affiliated with, endorsed by, or sponsored by Valve Corporation.
 
 ## About the project
 
-Steam Library uses Brickly's original Android APK as its starting point. This repository is where the project is maintained, customized, documented, and prepared for distribution.
+Steam Library uses @techguy019's original Android APK as its starting point. This repository is where the project is maintained, customized, documented, and prepared for distribution.
 
 The goal is to preserve the original app's foundation while developing a more polished and consistent experience through ongoing interface improvements, configuration changes, fixes, and project documentation.
 
 ## Original source and credit
 
-- **Original APK source:** Brickly on TikTok
+- **Original APK source:** @techguy019 on TikTok
 - **Project name:** Steam Library
 - **Maintained version:** This repository's modified build
 - **Repository:** [mizaakez/Steam-Library](https://github.com/mizaakez/Steam-Library)
 
-Credit for the original APK belongs to Brickly. This repository does not claim authorship of the original application or of third-party assets and components included in it. Any modifications made for this project are maintained separately from the original release.
+Credit for the original APK belongs to @techguy019. This repository does not claim authorship of the original application or of third-party assets and components included in it. Any modifications made for this project are maintained separately from the original release.
 
 ## Features
 
@@ -109,5 +109,5 @@ The repository's [MIT License](LICENSE) applies to the original work in this rep
 ---
 
 <div align="center">
-  <sub>Steam and its trademarks are the property of Valve Corporation. The Steam logo is shown for identification only and does not imply endorsement or affiliation. Original APK credit: Brickly on TikTok.</sub>
+  <sub>Steam and its trademarks are the property of Valve Corporation. The Steam logo is shown for identification only and does not imply endorsement or affiliation. Original APK credit: @techguy019 on TikTok.</sub>
 </div>
